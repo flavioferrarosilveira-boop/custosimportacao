@@ -432,6 +432,113 @@ body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-70
   cursor:help;vertical-align:middle}
 .field-req:hover::after{content:" campo obrigatório para o cálculo";
   font-size:.6rem;font-weight:400;margin-left:4px;color:#C0392B;opacity:.8}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVIDADE MOBILE — compatível com qualquer navegador
+   ══════════════════════════════════════════════════════════════ */
+
+/* Evita scroll horizontal global e zoom indesejado */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+*{ -webkit-tap-highlight-color: rgba(27,95,168,.15); }
+
+/* Tabelas de relatório sempre com scroll horizontal em telas pequenas */
+.rel-table{ width:100%; }
+
+/* ── TABLET / telas médias (≤ 900px) ── */
+@media (max-width: 900px){
+  .app-wrap{ padding:0.85rem !important; }
+  .hero{ flex-direction:column; align-items:flex-start; gap:1rem; }
+  .hero-globe{ width:90px; height:90px; }
+  .rel-page{ padding:1.25rem !important; }
+  /* Grids de alíquotas e regimes: de 5-6 colunas para 3 */
+  div[style*="grid-template-columns:repeat(6"]{ grid-template-columns:repeat(3,1fr) !important; }
+  div[style*="grid-template-columns:repeat(5"]{ grid-template-columns:repeat(3,1fr) !important; }
+  div[style*="grid-template-columns:repeat(4"]{ grid-template-columns:repeat(2,1fr) !important; }
+}
+
+/* ── CELULAR (≤ 640px) ── */
+@media (max-width: 640px){
+  body{ font-size:15px; }
+  .app-wrap{ padding:0.6rem !important; }
+
+  /* Header empilhado */
+  .site-header .header-inner{ flex-direction:column; align-items:stretch; gap:0.6rem; padding:0.6rem 0.8rem; }
+  .header-right{ flex-wrap:wrap; gap:0.45rem; justify-content:flex-start; }
+  .ref-wrap{ flex:1; min-width:140px; }
+  .ref-wrap input{ width:100%; }
+  .header-right .btn-ghost{ flex:1; min-width:auto; justify-content:center; font-size:.78rem; padding:.5rem .6rem; }
+
+  /* Hero compacto */
+  .hero{ padding:1.1rem !important; }
+  .hero-text h1, .hero-text .h1{ font-size:1.4rem !important; }
+  .hero-globe{ width:72px; height:72px; align-self:center; }
+  .hero-stats{ width:100%; flex-wrap:wrap; gap:.6rem; }
+  .hstat{ flex:1; min-width:90px; padding:.6rem .5rem; }
+  .hstat .n{ font-size:1.35rem; }
+
+  /* Cotações: rolagem horizontal em vez de quebrar */
+  .cot-grid, .cot-tiles{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+  /* Tabs roláveis horizontalmente, sem sumir */
+  .tabs-bar{ overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap;
+    scrollbar-width:thin; padding:4px; gap:2px; }
+  .tabs-bar::-webkit-scrollbar{ height:4px; }
+  .tabs-bar::-webkit-scrollbar-thumb{ background:var(--gray-300); border-radius:4px; }
+  .tab-btn{ flex:0 0 auto; white-space:nowrap; padding:.55rem .7rem; font-size:.8rem; }
+  .tab-btn span{ display:inline !important; }   /* mantém o texto, rola lateralmente */
+
+  /* TODOS os grids inline de colunas viram 2 colunas no celular */
+  div[style*="grid-template-columns:repeat(6"]{ grid-template-columns:repeat(2,1fr) !important; }
+  div[style*="grid-template-columns:repeat(5"]{ grid-template-columns:repeat(2,1fr) !important; }
+  div[style*="grid-template-columns:repeat(4"]{ grid-template-columns:repeat(2,1fr) !important; }
+  div[style*="grid-template-columns:repeat(3"]{ grid-template-columns:1fr 1fr !important; }
+  div[style*="grid-template-columns:1fr 1fr 1fr"]{ grid-template-columns:1fr 1fr !important; }
+  div[style*="grid-template-columns:1fr auto"]{ grid-template-columns:1fr !important; }
+
+  /* Cards e KPIs */
+  .card{ padding:0.85rem !important; }
+  .rel-kpi-row{ grid-template-columns:repeat(2,1fr) !important; }
+
+  /* Relatórios: padding menor + tabelas com scroll horizontal */
+  .rel-page{ padding:0.85rem !important; border-radius:8px; }
+  .rel-header{ flex-direction:column; gap:.5rem; }
+  .rel-ref{ text-align:left !important; }
+  .rel-table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; white-space:nowrap; }
+
+  /* Linha tripla de moeda (moeda|taxa|valor): empilha */
+  .tri-row{ flex-wrap:wrap; }
+  .tri-row select, .taxa-wrap{ width:100% !important; }
+  .tri-row > *{ flex:1 1 100%; }
+
+  /* Botões de ação (PDF/Excel/Imprimir) ocupam linha inteira lado a lado */
+  .btn-pdf, .btn-excel, .btn-secondary{ flex:1; justify-content:center; font-size:.78rem;
+    padding:.6rem .5rem; min-height:42px; }
+  /* Container dos botões de relatório vira full width */
+  div[style*="display:flex"][style*="gap:8px"]{ width:100%; }
+
+  /* Inputs maiores p/ toque e SEM zoom no iOS (font ≥16px) */
+  input, select, textarea, button{ font-size:16px !important; }
+  input[type=number], input[type=text], select{ min-height:42px; }
+  label{ font-size:.72rem; }
+
+  /* Tabelas genéricas de itens/despesas com scroll */
+  table:not(.rel-table){ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+  /* Mapa Leaflet menor */
+  #mapa, .leaflet-container{ height:200px !important; }
+
+  /* Regimes tributários: 1 coluna confortável */
+  div[style*="repeat(6,1fr)"]{ grid-template-columns:repeat(2,1fr) !important; }
+}
+
+/* ── CELULAR PEQUENO (≤ 380px) ── */
+@media (max-width: 380px){
+  .hstat{ min-width:75px; }
+  div[style*="grid-template-columns:repeat(6"],
+  div[style*="grid-template-columns:repeat(5"],
+  div[style*="grid-template-columns:repeat(4"]{ grid-template-columns:1fr 1fr !important; }
+  .tab-btn{ font-size:.74rem; padding:.5rem .55rem; }
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -607,6 +714,7 @@ body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-70
     <button class="tab-btn" onclick="setTab('result')" role="tab"><i class="ti ti-calculator"></i> <span>Custo Detalhado</span></button>
     <button class="tab-btn" onclick="setTab('final')" role="tab"><i class="ti ti-file-invoice"></i> <span>Custo Final</span></button>
     <button class="tab-btn" onclick="setTab('reforma')" role="tab"><i class="ti ti-refresh-alert" style="color:var(--gold-lt)"></i> <span>Reforma Tributária</span></button>
+    <button class="tab-btn" onclick="setTab('servicos')" role="tab"><i class="ti ti-world-cog" style="color:#7EC4F8"></i> <span>Serviços</span></button>
     <button class="tab-btn" onclick="setTab('graficos')" role="tab"><i class="ti ti-chart-pie"></i> <span>Gráficos</span></button>
   </nav>
 
@@ -2434,6 +2542,268 @@ body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-70
       <div class="empty" style="padding:3rem;text-align:center">
         <i class="ti ti-refresh-alert" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>
         Preencha os dados da operação nas outras abas para ver a simulação.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ TAB SERVIÇOS ═══ -->
+  <div id="tab-servicos" style="display:none">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400)">Importação de Serviços do Exterior</div>
+        <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">Software, consultoria, royalties, licenças, assistência técnica · ISS · PIS · COFINS · IRRF · CIDE · IOF</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-ghost" onclick="abrirManualServicos()" style="background:rgba(27,95,168,.15);border-color:rgba(27,95,168,.35);color:#7EC4F8"><i class="ti ti-math-function"></i> Manual de Cálculos</button>
+        <button class="btn-pdf" onclick="gerarPDFServicos()"><i class="ti ti-file-type-pdf"></i> Gerar PDF</button>
+        <button class="btn-excel" onclick="gerarExcelServicos()"><i class="ti ti-file-spreadsheet"></i> Excel</button>
+        <button class="btn-secondary" onclick="imprimirPaginaCorrente()"><i class="ti ti-printer"></i> Imprimir</button>
+      </div>
+    </div>
+
+    <!-- Card de entrada -->
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-title"><i class="ti ti-settings" style="color:var(--blue)"></i> Dados do Serviço</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+        <div class="field">
+          <label>Valor do Serviço <span class="field-req" title="Campo obrigatório">*</span></label>
+          <div style="display:flex;gap:6px">
+            <select id="sv-moeda" onchange="renderServicos()" style="width:90px;font-size:.78rem">
+              <option value="USD" selected>USD</option><option value="EUR">EUR</option>
+              <option value="GBP">GBP</option><option value="BRL">BRL</option>
+              <option value="CNY">CNY</option><option value="JPY">JPY</option>
+            </select>
+            <input type="number" id="sv-valor" step="0.01" placeholder="0,00" oninput="renderServicos()"
+              style="flex:1;font-size:.85rem;text-align:right">
+          </div>
+        </div>
+        <div class="field">
+          <label>Taxa de Câmbio (R$/un) <span class="field-req" title="Campo obrigatório">*</span></label>
+          <input type="number" id="sv-taxa" step="0.0001" placeholder="5,8500" oninput="renderServicos()"
+            style="width:100%;font-size:.85rem;text-align:right">
+        </div>
+        <div class="field">
+          <label>Tipo de Serviço</label>
+          <select id="sv-tipo" onchange="aplicarTipoServico()" style="width:100%;font-size:.78rem">
+            <optgroup label="Mais comuns na importação">
+              <option value="tecnico_tec">Serviço técnico COM transferência de tecnologia</option>
+              <option value="tecnico_semtec">Serviço técnico SEM transferência de tecnologia</option>
+              <option value="royalties">Royalties / direitos autorais</option>
+              <option value="outro">Outro serviço (genérico)</option>
+            </optgroup>
+            <optgroup label="Lista de Serviços — LC 116/2003">
+              <option value="g1">01 — Informática e congêneres (software, SaaS, suporte)</option>
+              <option value="g2">02 — Pesquisa e desenvolvimento</option>
+              <option value="g3">03 — Locação, cessão de direito de uso, marcas</option>
+              <option value="g4">04 — Saúde, assistência médica</option>
+              <option value="g5">05 — Medicina e assistência veterinária</option>
+              <option value="g6">06 — Cuidados pessoais, estética</option>
+              <option value="g7">07 — Engenharia, arquitetura, construção, meio ambiente</option>
+              <option value="g8">08 — Educação, ensino, treinamento</option>
+              <option value="g9">09 — Hospedagem, turismo, viagens</option>
+              <option value="g10">10 — Intermediação e congêneres (agenciamento)</option>
+              <option value="g11">11 — Guarda, estacionamento, armazenamento, vigilância</option>
+              <option value="g12">12 — Diversões, lazer, entretenimento</option>
+              <option value="g13">13 — Fonografia, fotografia, cinematografia, reprografia</option>
+              <option value="g14">14 — Serviços relativos a bens de terceiros (manutenção)</option>
+              <option value="g15">15 — Setor bancário ou financeiro</option>
+              <option value="g16">16 — Transporte de natureza municipal</option>
+              <option value="g17">17 — Apoio técnico, administrativo, jurídico, contábil</option>
+              <option value="g18">18 — Regulação de sinistros / seguros</option>
+              <option value="g19">19 — Distribuição e venda de bilhetes (loteria, bingo)</option>
+              <option value="g20">20 — Portuários, aeroportuários, terminais</option>
+              <option value="g21">21 — Registros públicos, cartorários e notariais</option>
+              <option value="g22">22 — Exploração de rodovia (pedágio)</option>
+              <option value="g23">23 — Programação e comunicação visual, desenho industrial</option>
+              <option value="g24">24 — Chaveiros, carimbos, placas, sinalização</option>
+              <option value="g25">25 — Serviços funerários</option>
+              <option value="g26">26 — Coleta, remessa ou entrega (courier)</option>
+              <option value="g27">27 — Assistência social</option>
+              <option value="g28">28 — Avaliação de bens e serviços</option>
+              <option value="g29">29 — Biblioteconomia</option>
+              <option value="g30">30 — Biologia, biotecnologia e química</option>
+              <option value="g31">31 — Técnicos: edificações, eletrônica, telecom</option>
+              <option value="g32">32 — Desenhos técnicos</option>
+              <option value="g33">33 — Desembaraço aduaneiro, despachantes</option>
+              <option value="g34">34 — Investigações particulares, detetives</option>
+              <option value="g35">35 — Reportagem, assessoria de imprensa, jornalismo</option>
+              <option value="g36">36 — Meteorologia</option>
+              <option value="g37">37 — Artistas, atletas, modelos e manequins</option>
+              <option value="g38">38 — Museologia</option>
+              <option value="g39">39 — Ourivesaria e lapidação</option>
+              <option value="g40">40 — Obras de arte sob encomenda</option>
+            </optgroup>
+          </select>
+          <div style="font-size:.62rem;color:var(--gray-400);margin-top:.3rem;line-height:1.4">Conforme Lista de Serviços da LC 116/2003. O ISS é municipal (2% a 5%) e a CIDE incide sobre serviços técnicos/tecnologia — ajuste os campos se necessário.</div>
+        </div>
+      </div>
+
+      <!-- Seletor de Fase da Reforma -->
+      <div style="display:grid;grid-template-columns:1fr auto;gap:1rem;margin-top:1rem;align-items:end">
+        <div class="field" style="margin:0">
+          <label>Cenário de Cálculo — Fase da Reforma Tributária</label>
+          <select id="sv-fase" onchange="renderServicos()" style="width:100%;font-size:.78rem">
+            <option value="atual" selected>Sistema Atual (2025) — ISS · PIS · COFINS</option>
+            <option value="2026">2026 — Fase Teste (CBS 0,9% + IBS 0,1%)</option>
+            <option value="2027">2027 — Transição 25% (ISS/PIS/COFINS em 75%)</option>
+            <option value="2028">2028 — Transição 25%</option>
+            <option value="2029">2029 — Transição 50%</option>
+            <option value="2030">2030 — Transição 75%</option>
+            <option value="2033">2033 — Sistema Pleno (CBS + IBS)</option>
+          </select>
+        </div>
+        <div id="sv-fase-info" style="font-size:.68rem;padding:7px 12px;border-radius:var(--radius-sm);background:rgba(27,95,168,.08);color:var(--blue);max-width:280px;line-height:1.4"></div>
+      </div>
+
+      <!-- Alíquotas + Regime por imposto -->
+      <div style="font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-400);margin-top:1rem;margin-bottom:.4rem">Alíquotas e Regime Tributário por Imposto</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:.65rem">
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">ISS %</label>
+          <input type="number" id="sv-iss" value="5" step="0.1" min="0" max="5" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-iss-reg" onchange="aplicarRegimeServico('sv-iss')" title="ISS (LC 116/2003): NAO incide quando o servico e executado no exterior E o resultado tambem se verifica fora do Brasil. Royalties de direitos autorais nao constam na lista da LC 116 (nao incide); mas licenciamento de software consta (incide)." style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">PIS %</label>
+          <input type="number" id="sv-pis" value="1.65" step="0.01" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-pis-reg" onchange="aplicarRegimeServico('sv-pis')" title="PIS-Importacao (Lei 10.865/2004 art.1 §1): so incide se o servico for executado no Brasil OU executado no exterior com resultado verificado no Pais. NAO incide se executado e consumido inteiramente no exterior. Use Isencao para afastamentos por decisao judicial." style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">COFINS %</label>
+          <input type="number" id="sv-cofins" value="7.6" step="0.01" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-cofins-reg" onchange="aplicarRegimeServico('sv-cofins')" title="COFINS-Importacao (Lei 10.865/2004 art.1 §1): mesma regra do PIS. NAO incide se o servico for executado e consumido inteiramente no exterior (sem resultado no Brasil). Ressarcimento de custos NAO afasta a incidencia." style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">IRRF %</label>
+          <input type="number" id="sv-irrf" value="15" step="0.1" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-irrf-reg" onchange="aplicarRegimeServico('sv-irrf')" style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">CIDE %</label>
+          <input type="number" id="sv-cide" value="10" step="0.1" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-cide-reg" onchange="aplicarRegimeServico('sv-cide')" title="CIDE (Lei 10.168/2000 + Dec. 4.195/2002): so incide em fornecimento de tecnologia, assistencia tecnica, servicos tecnicos especializados, assistencia administrativa, e cessao/licenca de marcas e patentes. NAO incide em consultoria comum ou royalties de direitos autorais sem conteudo tecnologico." style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+        <div class="sv-trib-cell">
+          <label style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--gray-500)">IOF %</label>
+          <input type="number" id="sv-iof" value="3.5" step="0.01" oninput="renderServicos()" style="width:100%;font-size:.8rem;text-align:right;padding:4px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <select id="sv-iof-reg" onchange="aplicarRegimeServico('sv-iof')" style="width:100%;font-size:.62rem;margin-top:3px;padding:3px 4px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--gray-600)">
+            <option value="integral">Integral</option>
+            <option value="reducao">Redução</option>
+            <option value="suspensao">Suspensão</option>
+            <option value="isencao">Isenção</option>
+            <option value="nao_incidencia">Não incidência</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="font-size:.64rem;color:var(--gray-400);margin-top:.6rem;line-height:1.6;background:var(--gray-100);border-radius:var(--radius-sm);padding:.6rem .8rem">
+        <i class="ti ti-info-circle"></i>
+        <strong>Regimes por imposto:</strong>
+        <strong style="color:var(--gray-600)">Integral</strong> = alíquota cheia ·
+        <strong style="color:#1B5FA8">Redução</strong> = alíquota menor por lei (edite o valor) ·
+        <strong style="color:#9A6D00">Suspensão</strong> = exigência suspensa (0%) ·
+        <strong style="color:#1A7A4A">Isenção</strong> = isento por lei/tratado (0%) ·
+        <strong style="color:#8B4513">Não incidência</strong> = fora do campo de incidência (0%).
+        Os três últimos zeram a alíquota automaticamente.
+      </div>
+
+      <details style="margin-top:.6rem;background:rgba(27,95,168,.04);border:1px solid rgba(27,95,168,.18);border-radius:var(--radius-md);padding:.4rem .8rem">
+        <summary style="cursor:pointer;font-size:.74rem;font-weight:600;color:var(--blue);padding:.3rem 0">
+          <i class="ti ti-scale"></i> Quando cada imposto NÃO incide (regras legais)
+        </summary>
+        <div style="font-size:.7rem;color:var(--gray-600);line-height:1.65;padding:.5rem 0 .3rem">
+          <p style="margin-bottom:.5rem"><strong style="color:#1A7A4A">ISS</strong> — <em>LC 116/2003.</em>
+          Não incide quando o serviço é executado no exterior <strong>e</strong> o resultado também se verifica fora do Brasil.
+          Royalties por direitos autorais não constam na lista da LC 116 (não incide ISS), mas licenciamento de software consta na lista (incide, até 5%).</p>
+
+          <p style="margin-bottom:.5rem"><strong style="color:#1D9E75">PIS / COFINS-Importação</strong> — <em>Lei 10.865/2004, art. 1º §1º.</em>
+          Só incidem se o serviço for (1) executado no Brasil, ou (2) executado no exterior com <strong>resultado verificado no País</strong>.
+          Não incidem quando o serviço é executado e consumido inteiramente no exterior (ex.: montagem/instalação de equipamento que permanece fora — Solução de Consulta RFB 228/2018).
+          Ressarcimento de custos (cost sharing) <strong>não</strong> afasta a incidência. Afastamentos por decisão judicial: use o regime "Isenção".</p>
+
+          <p style="margin-bottom:0"><strong style="color:#8B4513">CIDE</strong> — <em>Lei 10.168/2000 + Decreto 4.195/2002.</em>
+          Só incide em contratos de: fornecimento de tecnologia, assistência técnica, serviços técnicos especializados, assistência administrativa, e cessão/licença de marcas e patentes.
+          Não incide em consultoria comum, serviços administrativos simples ou royalties de direitos autorais <strong>sem</strong> conteúdo tecnológico.</p>
+        </div>
+      </details>
+
+      <!-- País de Origem / Tratado de Bitributação -->
+      <div style="display:grid;grid-template-columns:1fr auto;gap:1rem;margin-top:1rem;align-items:end">
+        <div class="field" style="margin:0">
+          <label>País do Prestador (tratado de bitributação)</label>
+          <select id="sv-pais" onchange="aplicarTratadoPais()" style="width:100%;font-size:.78rem">
+            <option value="">— Selecione o país —</option>
+          </select>
+        </div>
+        <div id="sv-tratado-status" style="font-size:.72rem;padding:6px 12px;border-radius:var(--radius-sm);white-space:nowrap"></div>
+      </div>
+      <div id="sv-tratado-box" style="display:none;margin-top:.6rem;background:rgba(27,95,168,.05);border:1px solid rgba(27,95,168,.2);border-radius:var(--radius-md);padding:.7rem 1rem">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.78rem;color:var(--gray-700)">
+          <input type="checkbox" id="sv-tratado-aplicar" onchange="aplicarIsencaoTratado()" style="cursor:pointer">
+          <strong>Aplicar isenção/redução do IRRF por tratado</strong>
+        </label>
+        <div style="display:inline-flex;align-items:center;gap:6px;margin-left:1rem;font-size:.78rem;color:var(--gray-600)">
+          IRRF reduzido para:
+          <input type="number" id="sv-irrf-tratado" value="0" step="0.1" min="0" max="25" oninput="renderServicos()"
+            style="width:60px;font-size:.8rem;text-align:right;padding:3px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)"> %
+        </div>
+        <div style="font-size:.66rem;color:var(--gray-500);margin-top:.4rem;line-height:1.5" id="sv-tratado-info"></div>
+      </div>
+
+      <!-- Toggles -->
+      <div style="display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.78rem;color:var(--gray-600)">
+          <input type="checkbox" id="sv-grossup" onchange="renderServicos()" style="cursor:pointer"> Aplicar gross-up (importador assume os tributos retidos)
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.78rem;color:var(--gray-600)">
+          <input type="checkbox" id="sv-cide-on" checked onchange="renderServicos()" style="cursor:pointer"> Incide CIDE
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.78rem;color:var(--gray-600)">
+          <input type="checkbox" id="sv-paraiso" onchange="toggleParaiso()" style="cursor:pointer"> Paraíso fiscal (IRRF 25%)
+        </label>
+      </div>
+      <div style="font-size:.66rem;color:var(--gray-400);margin-top:.6rem;line-height:1.6">
+        <i class="ti ti-info-circle"></i>
+        <strong>Gross-up:</strong> quando o importador assume o ônus dos tributos retidos (IRRF, ISS, PIS/COFINS), as bases são reajustadas "por dentro". Sem gross-up, os tributos são descontados do valor pago ao prestador.
+      </div>
+    </div>
+
+    <div id="servicos-corpo">
+      <div class="empty" style="padding:3rem;text-align:center">
+        <i class="ti ti-world-cog" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>
+        Informe o valor do serviço e a taxa de câmbio para ver a simulação.
       </div>
     </div>
 
@@ -5319,6 +5689,7 @@ function abrirManualCalculos(){
   if(!win){ alert('Permita pop-ups para abrir o Manual de Cálculos.'); return; }
   win.document.write(`<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manual de Cálculos — ImportCalc Brasil</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -5361,7 +5732,7 @@ function abrirManualCalculos(){
   <a href="#c1">1. Câmbio</a><a href="#c2">2. Valor Aduaneiro (CIF)</a><a href="#c3">3. II</a>
   <a href="#c4">4. IPI</a><a href="#c5">5. PIS/COFINS</a><a href="#c6">6. AFRMM</a>
   <a href="#c7">7. ICMS</a><a href="#c8">8. DUIMP</a><a href="#c9">9. Rateio</a>
-  <a href="#c10">10. Custo Total</a><a href="#c11">11. Reforma (CBS/IBS)</a>
+  <a href="#c10">10. Custo Total</a><a href="#c11">11. Reforma (CBS/IBS)</a><a href="#c12">12. Serviços</a>
   <button onclick="window.print()" style="float:right;padding:5px 12px;background:#0B1D35;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:11px">🖨 Imprimir</button>
 </div>
 
@@ -5478,6 +5849,48 @@ function abrirManualCalculos(){
   <div class="note">Alíquotas de CBS e IBS ainda sujeitas à definição final em lei. Os valores são estimativas configuráveis no painel da aba Reforma Tributária.</div>
 </div>
 
+<div class="sec" id="c12">
+  <div class="sec-t"><span class="sec-n">12</span> Importação de Serviços</div>
+  <div class="desc">Serviços do exterior (software, consultoria, royalties) têm tributação distinta de bens. Base legal: Lei 10.865/2004 (PIS/COFINS) · Lei 10.168/2000 (CIDE) · LC 116/2003 (ISS) · RIR/2018 (IRRF) · Dec. 6.306/2007 (IOF).</div>
+  <div class="formula"><span style="color:#999">// IRRF — com gross-up (importador assume o ônus)</span>
+<b>Base IRRF</b> <span class="op">=</span> Valor <span class="op">÷</span> (1 <span class="op">−</span> alíq. IRRF)
+<b>IRRF</b> <span class="op">=</span> Base <span class="op">×</span> alíq. IRRF
+
+<span style="color:#999">// ISS sobre o valor (com IRRF no gross-up)</span>
+<b>ISS</b> <span class="op">=</span> Base <span class="op">×</span> alíq. ISS
+
+<span style="color:#999">// PIS/COFINS — gross-up das próprias contribuições (Lei 10.865 art.7º II)</span>
+<b>Base PC</b> <span class="op">=</span> (Valor <span class="op">+</span> ISS) <span class="op">÷</span> (1 <span class="op">−</span> PIS <span class="op">−</span> COFINS)
+<b>PIS</b> <span class="op">=</span> Base PC <span class="op">×</span> alíq. PIS
+<b>COFINS</b> <span class="op">=</span> Base PC <span class="op">×</span> alíq. COFINS
+
+<span style="color:#999">// CIDE sobre valor + IRRF + ISS</span>
+<b>CIDE</b> <span class="op">=</span> (Valor <span class="op">+</span> ISS) <span class="op">×</span> 10%
+
+<span style="color:#999">// IOF-Câmbio sobre a remessa</span>
+<b>IOF</b> <span class="op">=</span> Valor <span class="op">×</span> alíq. IOF</div>
+  <div class="leg"><b>Gross-up:</b> quando o importador assume os tributos retidos (não descontados do prestador), as bases de IRRF e PIS/COFINS são reajustadas "por dentro", aumentando a carga efetiva. Sem gross-up, os tributos são retidos do valor pago ao exterior.</div>
+  <div class="ex"><div class="ex-t">Exemplo (R$ 28.000, sem gross-up, ISS 5%)</div>
+    IRRF 15% = R$ 4.200,00<br>
+    ISS 5% = R$ 1.400,00<br>
+    Base PIS/COFINS = (28.000 + 1.400) ÷ (1 − 0,0165 − 0,076) = R$ 32.396,69<br>
+    PIS 1,65% = R$ 534,55 · COFINS 7,6% = R$ 2.462,15<br>
+    CIDE 10% = R$ 2.800,00 · IOF 0,38% = R$ 106,40<br>
+    <b>Total tributos ≈ R$ 11.503,09</b></div>
+  <div class="leg" style="border-left-color:#1B5FA8"><b>Na Reforma (EC 132/2023 · LC 214/2025):</b> ISS + PIS + COFINS → <b>CBS + IBS</b> sobre o valor do serviço (por fora). IRRF, CIDE e IOF são mantidos.</div>
+
+  <div class="desc" style="margin-top:14px"><b>Regime tributário por imposto.</b> Cada imposto pode ter regime próprio: <b>Integral</b> (alíquota cheia), <b>Redução</b> (alíquota menor por lei — editável), <b>Suspensão</b>, <b>Isenção</b> ou <b>Não incidência</b> (os três últimos zeram a alíquota).</div>
+
+  <div class="leg" style="border-left-color:#1A7A4A"><b>Quando cada imposto NÃO incide:</b><br>
+    <b>ISS</b> (LC 116/2003): quando o serviço é executado no exterior e o resultado também ocorre fora do Brasil. Royalties de direitos autorais não constam na lista da LC 116 (não incide); licenciamento de software consta (incide, até 5%).<br>
+    <b>PIS/COFINS</b> (Lei 10.865/2004 art. 1º §1º): só incidem se o serviço for executado no Brasil OU executado no exterior com resultado verificado no País. Não incidem se executado e consumido inteiramente no exterior (Solução de Consulta RFB 228/2018).<br>
+    <b>CIDE</b> (Lei 10.168/2000 + Dec. 4.195/2002): só incide em fornecimento de tecnologia, assistência técnica, serviços técnicos especializados, assistência administrativa e cessão/licença de marcas e patentes. Não incide em consultoria comum ou royalties sem conteúdo tecnológico.</div>
+
+  <div class="leg" style="border-left-color:#C9922A"><b>Tratados de bitributação (IRRF).</b> O Brasil tem acordo com 42 países para evitar a dupla tributação. Conforme o tratado (Modelo OCDE), serviços técnicos sem transferência de tecnologia podem ter tributação exclusiva no país de residência, reduzindo o IRRF a 0% no Brasil. A redação de cada acordo varia — alguns preveem alíquota reduzida, não isenção total. EUA, Reino Unido e Alemanha não têm tratado vigente, mas há reciprocidade reconhecida pela RFB.</div>
+
+  <div class="leg" style="border-left-color:#8B4513"><b>Fases de transição.</b> O simulador calcula o serviço em qualquer fase de 2025 a 2033. Durante a transição (2027-2032), ISS/PIS/COFINS reduzem proporcionalmente enquanto CBS/IBS aumentam, até a substituição plena em 2033. IRRF, CIDE e IOF são mantidos em todas as fases.</div>
+</div>
+
 <div style="font-size:10px;color:#aaa;text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid #eee;line-height:1.8">
   <strong>ImportCalc Brasil</strong> — Manual de Cálculos<br>
   Fundamentos: Decreto 6.759/2009 · CTN · Lei 10.865/2004 · Lei 10.893/2004 · LC 87/1996 · Portaria ME 4.131/2021 · EC 132/2023 · LC 214/2025<br>
@@ -5494,6 +5907,7 @@ function abrirManual(){
 
   win.document.write(`<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manual de Preenchimento — ImportCalc Brasil</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -5605,6 +6019,7 @@ function abrirManual(){
   <a href="#sec6"><span class="toc-num">6</span> Gráficos</a>
   <a href="#sec7"><span class="toc-num">7</span> Exemplo Prático</a>
   <a href="#sec8"><span class="toc-num">8</span> Reforma Tributária</a>
+  <a href="#sec9"><span class="toc-num">9</span> Aba Serviços</a>
   <div style="margin-top:14px">
     <div class="toc-title">Legenda</div>
     <div class="legend-item"><span class="badge badge-req">*</span> Obrigatório</div>
@@ -6013,6 +6428,39 @@ function abrirManual(){
   </div>
 </div>
 
+<div class="section" id="sec9">
+  <div class="sec-hdr"><span class="sec-num">9</span><span class="sec-ttl">Aba Serviços</span></div>
+  <p class="sec-desc">Simula a tributação da <strong>importação de serviços</strong> do exterior (software, consultoria, royalties, assistência técnica, licenças). Diferente de bens, não há CIF: a base é o valor do serviço remetido. Calcula ISS, PIS, COFINS, IRRF, CIDE e IOF, com comparativo da Reforma e gráfico de fases.</p>
+
+  <div class="alert alert-tip">
+    <span class="alert-icon">»</span>
+    <div><strong>Como preencher:</strong> informe o valor do serviço, a moeda e a taxa de câmbio. Escolha o tipo de serviço para o sistema sugerir alíquotas. Os tributos calculam automaticamente.</div>
+  </div>
+
+  <table class="fields-tbl">
+    <thead><tr><th>Campo</th><th>O que é</th></tr></thead>
+    <tbody>
+      <tr><td>Valor / Moeda / Taxa</td><td>Valor do serviço contratado, moeda e câmbio (R$ por unidade). Em BRL, a taxa é 1</td></tr>
+      <tr><td>Tipo de Serviço</td><td>44 opções (atalhos comuns + os 40 grupos da Lista de Serviços da LC 116/2003). Define alíquota de ISS e se incide CIDE</td></tr>
+      <tr><td>Cenário / Fase da Reforma</td><td>De 2025 (atual) a 2033 (pleno). Calcula o serviço conforme as alíquotas vigentes em cada fase</td></tr>
+      <tr><td>Alíquotas + Regime</td><td>ISS, PIS, COFINS, IRRF, CIDE e IOF — cada um editável e com regime próprio (Integral, Redução, Suspensão, Isenção, Não incidência)</td></tr>
+      <tr><td>País do Prestador</td><td>Aplica tratado de bitributação: países com acordo permitem reduzir/zerar o IRRF</td></tr>
+      <tr><td>Gross-up</td><td>Quando o importador assume os tributos retidos, as bases de IRRF e PIS/COFINS são reajustadas "por dentro"</td></tr>
+      <tr><td>Paraíso fiscal</td><td>Eleva o IRRF para 25%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-ok" style="margin-top:12px">
+    <span class="alert-icon">≈</span>
+    <div><strong>Quando cada imposto NÃO incide:</strong> ISS — serviço executado e com resultado fora do Brasil; PIS/COFINS — serviço executado e consumido inteiramente no exterior; CIDE — serviços sem transferência de tecnologia (consultoria comum, royalties sem conteúdo tecnológico). Use o regime "Não incidência" ou "Isenção" conforme o caso. As fórmulas detalhadas estão no <strong>Manual de Cálculos</strong> (botão 🧮 Cálculos), seção 12.</div>
+  </div>
+
+  <div style="margin-top:12px">
+    <div style="font-size:10.5px;font-weight:600;color:#555;margin-bottom:6px">Comparativo e fases:</div>
+    <p class="sec-desc" style="margin:0">A aba mostra o custo no sistema atual, o comparativo lado a lado com a Reforma (ISS+PIS+COFINS viram CBS+IBS; IRRF, CIDE e IOF permanecem) e um gráfico de barras com o custo total do serviço em cada fase de 2025 a 2033. Os botões <strong>Gerar PDF</strong> e <strong>Excel</strong> exportam o relatório de serviços.</p>
+  </div>
+</div>
+
 </div><!-- /content -->
 </div><!-- /layout -->
 </div><!-- /page -->
@@ -6173,6 +6621,779 @@ function calcImpostosReforma(cifBRL, freteBRL, ii_p, ipi_p_orig, isM, duimpItem)
 
   return {II, IPI, CBS, AFRMM, IBS, DUIMP, BASE_IBS, BASE_REF, total,
           cbs_p, ibs_p, ipi_p, ii_pef};
+}
+
+// ══════════════════════════════════════════════════════════════════
+// IMPORTAÇÃO DE SERVIÇOS — ISS, PIS, COFINS, IRRF, CIDE, IOF
+// Base legal: Lei 10.865/2004 (PIS/COFINS) · Lei 10.168/2000 (CIDE)
+//             LC 116/2003 (ISS) · RIR/2018 (IRRF) · IN SRF 1.455/2014
+// PIS/COFINS-Importação serviços: base com gross-up (valor + ISS + próprias contrib.)
+// CIDE/ISS: base = valor + IRRF (no gross-up)
+// ══════════════════════════════════════════════════════════════════
+
+const TIPO_SERVICO_CFG = {
+  // Atalhos mais comuns
+  tecnico_tec:    {iss:5,   irrf:15, cide:true,  label:'Serviço técnico com transferência de tecnologia'},
+  tecnico_semtec: {iss:5,   irrf:15, cide:false, label:'Serviço técnico sem transferência de tecnologia'},
+  royalties:      {iss:0,   irrf:15, cide:true,  label:'Royalties / direitos autorais'},
+  outro:          {iss:5,   irrf:15, cide:false, label:'Outro serviço (genérico)'},
+  // Grupos da Lista de Serviços — LC 116/2003 (ISS típico; pode variar por município entre 2% e 5%)
+  g1:  {iss:2,   irrf:15, cide:true,  label:'01 — Informática e congêneres'},
+  g2:  {iss:5,   irrf:15, cide:true,  label:'02 — Pesquisa e desenvolvimento'},
+  g3:  {iss:5,   irrf:15, cide:true,  label:'03 — Locação, cessão de direito de uso, marcas'},
+  g4:  {iss:3,   irrf:15, cide:false, label:'04 — Saúde, assistência médica'},
+  g5:  {iss:3,   irrf:15, cide:false, label:'05 — Medicina e assistência veterinária'},
+  g6:  {iss:5,   irrf:15, cide:false, label:'06 — Cuidados pessoais, estética'},
+  g7:  {iss:5,   irrf:15, cide:true,  label:'07 — Engenharia, arquitetura, construção, meio ambiente'},
+  g8:  {iss:3,   irrf:15, cide:false, label:'08 — Educação, ensino, treinamento'},
+  g9:  {iss:5,   irrf:15, cide:false, label:'09 — Hospedagem, turismo, viagens'},
+  g10: {iss:5,   irrf:15, cide:false, label:'10 — Intermediação e congêneres'},
+  g11: {iss:5,   irrf:15, cide:false, label:'11 — Guarda, estacionamento, armazenamento, vigilância'},
+  g12: {iss:5,   irrf:15, cide:false, label:'12 — Diversões, lazer, entretenimento'},
+  g13: {iss:5,   irrf:15, cide:false, label:'13 — Fonografia, fotografia, cinematografia, reprografia'},
+  g14: {iss:5,   irrf:15, cide:false, label:'14 — Serviços relativos a bens de terceiros'},
+  g15: {iss:5,   irrf:15, cide:false, label:'15 — Setor bancário ou financeiro'},
+  g16: {iss:5,   irrf:15, cide:false, label:'16 — Transporte de natureza municipal'},
+  g17: {iss:5,   irrf:15, cide:true,  label:'17 — Apoio técnico, administrativo, jurídico, contábil'},
+  g18: {iss:5,   irrf:15, cide:false, label:'18 — Regulação de sinistros / seguros'},
+  g19: {iss:5,   irrf:15, cide:false, label:'19 — Distribuição e venda de bilhetes'},
+  g20: {iss:5,   irrf:15, cide:false, label:'20 — Portuários, aeroportuários, terminais'},
+  g21: {iss:5,   irrf:15, cide:false, label:'21 — Registros públicos, cartorários e notariais'},
+  g22: {iss:5,   irrf:15, cide:false, label:'22 — Exploração de rodovia (pedágio)'},
+  g23: {iss:5,   irrf:15, cide:true,  label:'23 — Programação e comunicação visual, desenho industrial'},
+  g24: {iss:5,   irrf:15, cide:false, label:'24 — Chaveiros, carimbos, placas, sinalização'},
+  g25: {iss:5,   irrf:15, cide:false, label:'25 — Serviços funerários'},
+  g26: {iss:5,   irrf:15, cide:false, label:'26 — Coleta, remessa ou entrega (courier)'},
+  g27: {iss:5,   irrf:15, cide:false, label:'27 — Assistência social'},
+  g28: {iss:5,   irrf:15, cide:false, label:'28 — Avaliação de bens e serviços'},
+  g29: {iss:5,   irrf:15, cide:false, label:'29 — Biblioteconomia'},
+  g30: {iss:5,   irrf:15, cide:true,  label:'30 — Biologia, biotecnologia e química'},
+  g31: {iss:5,   irrf:15, cide:true,  label:'31 — Técnicos: edificações, eletrônica, telecom'},
+  g32: {iss:5,   irrf:15, cide:true,  label:'32 — Desenhos técnicos'},
+  g33: {iss:5,   irrf:15, cide:false, label:'33 — Desembaraço aduaneiro, despachantes'},
+  g34: {iss:5,   irrf:15, cide:false, label:'34 — Investigações particulares, detetives'},
+  g35: {iss:5,   irrf:15, cide:false, label:'35 — Reportagem, assessoria de imprensa, jornalismo'},
+  g36: {iss:5,   irrf:15, cide:false, label:'36 — Meteorologia'},
+  g37: {iss:5,   irrf:15, cide:false, label:'37 — Artistas, atletas, modelos e manequins'},
+  g38: {iss:5,   irrf:15, cide:false, label:'38 — Museologia'},
+  g39: {iss:5,   irrf:15, cide:false, label:'39 — Ourivesaria e lapidação'},
+  g40: {iss:5,   irrf:15, cide:false, label:'40 — Obras de arte sob encomenda'},
+};
+
+// ══════════════════════════════════════════════════════════════════
+// TRATADOS DE BITRIBUTAÇÃO — países com acordo vigente com o Brasil
+// Fonte: Receita Federal (acordos para evitar a dupla tributação)
+// Obs.: a maioria dos tratados segue o Modelo OCDE — para serviços
+// técnicos sem transferência de tecnologia, muitos acordos atribuem
+// tributação exclusiva ao país de residência (IRRF 0% no Brasil).
+// O simulador permite aplicar a redução/isenção conforme o tratado.
+// ══════════════════════════════════════════════════════════════════
+const PAISES_TRATADO = [
+  // [nome, temTratado, observação]
+  ['África do Sul', true],
+  ['Alemanha', false, 'Tratado denunciado — sem acordo desde 2006 (há reciprocidade reconhecida)'],
+  ['Argentina', true],
+  ['Áustria', true],
+  ['Bélgica', true],
+  ['Canadá', true],
+  ['Chile', true],
+  ['China', true],
+  ['Coreia do Sul', true],
+  ['Dinamarca', true],
+  ['Emirados Árabes Unidos', true],
+  ['Equador', true],
+  ['Eslováquia', true],
+  ['Espanha', true],
+  ['Estados Unidos', false, 'Sem tratado — há reciprocidade reconhecida pela RFB (tratado assinado em 2024 ainda não vigente)'],
+  ['Filipinas', true],
+  ['Finlândia', true],
+  ['França', true],
+  ['Hungria', true],
+  ['Índia', true],
+  ['Israel', true],
+  ['Itália', true],
+  ['Japão', true],
+  ['Luxemburgo', true],
+  ['México', true],
+  ['Noruega', true],
+  ['Países Baixos (Holanda)', true],
+  ['Paraguai', false, 'Sem acordo de bitributação em vigor'],
+  ['Peru', true],
+  ['Portugal', true],
+  ['Reino Unido', false, 'Sem tratado — há reciprocidade reconhecida pela RFB'],
+  ['República Tcheca', true],
+  ['Rússia', true],
+  ['Singapura', true],
+  ['Suécia', true],
+  ['Suíça', true],
+  ['Trinidad e Tobago', true],
+  ['Turquia', true],
+  ['Ucrânia', true],
+  ['Uruguai', true],
+  ['Venezuela', true],
+  ['Outro país (sem tratado)', false, 'País sem acordo de bitributação — IRRF integral'],
+];
+
+function popularPaisesTratado(){
+  const sel = document.getElementById('sv-pais');
+  if(!sel || sel.options.length > 1) return; // já populado
+  PAISES_TRATADO.forEach((p,i)=>{
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = p[0] + (p[1] ? '  ✓ tratado' : '  — sem tratado');
+    sel.appendChild(opt);
+  });
+}
+
+function aplicarTratadoPais(){
+  const sel = document.getElementById('sv-pais');
+  const idx = sel ? parseInt(sel.value) : NaN;
+  const status = document.getElementById('sv-tratado-status');
+  const box    = document.getElementById('sv-tratado-box');
+  const info   = document.getElementById('sv-tratado-info');
+
+  if(isNaN(idx) || !PAISES_TRATADO[idx]){
+    if(status){ status.textContent=''; status.style.background=''; }
+    if(box) box.style.display='none';
+    renderServicos();
+    return;
+  }
+
+  const pais = PAISES_TRATADO[idx];
+  const temTratado = pais[1];
+  const obs = pais[2] || '';
+
+  if(temTratado){
+    if(status){
+      status.innerHTML = '<i class="ti ti-circle-check"></i> Tratado vigente';
+      status.style.background = 'rgba(26,122,74,.12)';
+      status.style.color = '#1A7A4A';
+    }
+    if(box) box.style.display = '';
+    if(info) info.innerHTML = 'Há acordo de bitributação vigente entre o Brasil e <strong>'+pais[0]+'</strong>. Conforme o tratado (Modelo OCDE), serviços técnicos sem transferência de tecnologia podem ter tributação exclusiva no país de residência, reduzindo o IRRF no Brasil a 0%. <strong>Verifique a redação específica do acordo</strong> — alguns preveem alíquota reduzida (ex.: 10-15%), não isenção total.';
+  } else {
+    if(status){
+      status.innerHTML = '<i class="ti ti-alert-circle"></i> Sem tratado';
+      status.style.background = 'rgba(192,57,43,.1)';
+      status.style.color = '#C0392B';
+    }
+    if(box) box.style.display='none';
+    // Desmarcar isenção se estava aplicada
+    const chk = document.getElementById('sv-tratado-aplicar');
+    if(chk) chk.checked = false;
+    if(obs && info){ info.innerHTML = obs; }
+  }
+  renderServicos();
+}
+
+function aplicarIsencaoTratado(){
+  const aplicar = document.getElementById('sv-tratado-aplicar')?.checked;
+  const irrfTr  = document.getElementById('sv-irrf-tratado');
+  if(aplicar){
+    // Aplica a alíquota reduzida do tratado ao campo IRRF principal
+    const val = parseFloat(irrfTr?.value) || 0;
+    document.getElementById('sv-irrf').value = val;
+  } else {
+    // Volta à alíquota padrão (15% ou 25% se paraíso fiscal)
+    const par = document.getElementById('sv-paraiso')?.checked;
+    document.getElementById('sv-irrf').value = par ? 25 : 15;
+  }
+  renderServicos();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// REGIME TRIBUTÁRIO POR IMPOSTO (Serviços)
+// integral | reducao | suspensao | isencao | nao_incidencia
+// Guarda a alíquota original para restaurar ao voltar para "integral".
+// ══════════════════════════════════════════════════════════════════
+const SV_ALIQ_PADRAO = { 'sv-iss':5, 'sv-pis':1.65, 'sv-cofins':7.6, 'sv-irrf':15, 'sv-cide':10, 'sv-iof':3.5 };
+let svRegime = { 'sv-iss':'integral','sv-pis':'integral','sv-cofins':'integral','sv-irrf':'integral','sv-cide':'integral','sv-iof':'integral' };
+let svAliqOrig = {}; // guarda alíquota digitada antes de zerar
+
+const SV_REGIME_LABEL = {
+  integral:'Integral', reducao:'Redução', suspensao:'Suspensão',
+  isencao:'Isenção', nao_incidencia:'Não incidência'
+};
+const SV_REGIME_INFO = {
+  integral:      'Tributação normal — alíquota cheia',
+  reducao:       'Alíquota reduzida por lei/ato específico (edite o valor)',
+  suspensao:     'Exigência suspensa (ex.: regime especial / habilitação)',
+  isencao:       'Isenção por lei específica ou tratado — alíquota 0%',
+  nao_incidencia:'Fora do campo de incidência — não há fato gerador',
+};
+
+function aplicarRegimeServico(tid){
+  const sel = document.getElementById(tid+'-reg');
+  const inp = document.getElementById(tid);
+  if(!sel || !inp) return;
+  const regime = sel.value;
+  const anterior = svRegime[tid] || 'integral';
+
+  // Ao sair de integral/reducao, guardar a alíquota atual para poder restaurar
+  if((anterior==='integral'||anterior==='reducao') && (regime!=='integral'&&regime!=='reducao')){
+    svAliqOrig[tid] = parseFloat(inp.value) || SV_ALIQ_PADRAO[tid] || 0;
+  }
+
+  svRegime[tid] = regime;
+
+  if(regime==='isencao' || regime==='nao_incidencia' || regime==='suspensao'){
+    // Zera a alíquota efetiva
+    inp.value = 0;
+    inp.disabled = true;
+    inp.style.background = 'var(--gray-100)';
+    inp.style.color = 'var(--gray-400)';
+  } else if(regime==='reducao'){
+    // Mantém editável; se vinha de um regime zerado, restaura a original como ponto de partida
+    inp.disabled = false;
+    inp.style.background = '';
+    inp.style.color = '';
+    if(parseFloat(inp.value)===0 && svAliqOrig[tid]!==undefined) inp.value = svAliqOrig[tid];
+  } else {
+    // integral: restaura alíquota original (ou padrão)
+    inp.disabled = false;
+    inp.style.background = '';
+    inp.style.color = '';
+    const restaura = (svAliqOrig[tid]!==undefined) ? svAliqOrig[tid] : SV_ALIQ_PADRAO[tid];
+    if(restaura!==undefined) inp.value = restaura;
+  }
+
+  // Cor da borda do select conforme regime
+  const cores = {integral:'var(--gray-200)', reducao:'#1B5FA8', suspensao:'#C9922A', isencao:'#1A7A4A', nao_incidencia:'#8B4513'};
+  sel.style.borderColor = cores[regime] || 'var(--gray-200)';
+
+  renderServicos();
+}
+
+function aplicarTipoServico(){
+  const tipo = document.getElementById('sv-tipo')?.value || 'outro';
+  const cfg = TIPO_SERVICO_CFG[tipo];
+  if(!cfg) return;
+  document.getElementById('sv-iss').value  = cfg.iss;
+  document.getElementById('sv-irrf').value = cfg.irrf;
+  document.getElementById('sv-cide-on').checked = cfg.cide;
+  renderServicos();
+}
+
+function toggleParaiso(){
+  const par = document.getElementById('sv-paraiso')?.checked;
+  const tratadoAplicado = document.getElementById('sv-tratado-aplicar')?.checked;
+  if(tratadoAplicado){
+    // Tratado tem precedência — desmarca a isenção do tratado ao escolher paraíso
+    document.getElementById('sv-tratado-aplicar').checked = false;
+  }
+  document.getElementById('sv-irrf').value = par ? 25 : 15;
+  renderServicos();
+}
+
+function calcServicos(){
+  const valMoeda = parseFloat(document.getElementById('sv-valor')?.value) || 0;
+  const moeda    = document.getElementById('sv-moeda')?.value || 'USD';
+  const taxa     = parseFloat(document.getElementById('sv-taxa')?.value) || 0;
+  const iss_p    = (parseFloat(document.getElementById('sv-iss')?.value)||0)/100;
+  const pis_p    = (parseFloat(document.getElementById('sv-pis')?.value)||0)/100;
+  const cof_p    = (parseFloat(document.getElementById('sv-cofins')?.value)||0)/100;
+  const irrf_p   = (parseFloat(document.getElementById('sv-irrf')?.value)||0)/100;
+  const cide_p   = (parseFloat(document.getElementById('sv-cide')?.value)||0)/100;
+  const iof_p    = (parseFloat(document.getElementById('sv-iof')?.value)||0)/100;
+  const grossup  = document.getElementById('sv-grossup')?.checked;
+  const cideOn   = document.getElementById('sv-cide-on')?.checked;
+
+  // Valor base do serviço em BRL
+  const V = moeda === 'BRL' ? valMoeda : valMoeda * taxa;
+
+  let IRRF, ISS, PIS, COFINS, CIDE, baseV;
+
+  if(grossup){
+    // GROSS-UP: importador assume tributos retidos. Base reajustada "por dentro".
+    // IRRF gross-up: base = V / (1 - irrf)
+    baseV = irrf_p < 1 ? V / (1 - irrf_p) : V;
+    IRRF  = baseV * irrf_p;
+    // ISS sobre valor + IRRF (gross-up)
+    ISS   = (baseV) * iss_p;
+    // PIS/COFINS: base = (valor + IRRF + ISS) / (1 - pis - cof)  [próprias contrib. na base]
+    const baseAntes = baseV + ISS;
+    const somaPC = pis_p + cof_p;
+    const basePC = somaPC < 1 ? baseAntes / (1 - somaPC) : baseAntes;
+    PIS    = basePC * pis_p;
+    COFINS = basePC * cof_p;
+    // CIDE sobre valor + IRRF + ISS
+    CIDE   = cideOn ? (baseV + ISS) * cide_p : 0;
+  } else {
+    // SEM gross-up: tributos descontados do valor pago
+    baseV  = V;
+    IRRF   = V * irrf_p;
+    ISS    = V * iss_p;
+    // PIS/COFINS sobre valor + ISS + próprias (base gross-up das contribuições)
+    const baseAntes = V + ISS;
+    const somaPC = pis_p + cof_p;
+    const basePC = somaPC < 1 ? baseAntes / (1 - somaPC) : baseAntes;
+    PIS    = basePC * pis_p;
+    COFINS = basePC * cof_p;
+    CIDE   = cideOn ? V * cide_p : 0;
+  }
+
+  // IOF-câmbio: sobre o valor da remessa (V)
+  const IOF = V * iof_p;
+
+  const totalTrib = IRRF + ISS + PIS + COFINS + CIDE + IOF;
+  const custoTotal = (grossup ? baseV : V) + ISS + PIS + COFINS + CIDE + IOF;
+  // No gross-up o custo já embute IRRF na baseV; sem gross-up o IRRF é retido do prestador
+  const custoEfetivo = grossup ? (V + (totalTrib - 0)) : (V + ISS + PIS + COFINS + CIDE + IOF);
+
+  return {V, baseV, IRRF, ISS, PIS, COFINS, CIDE, IOF, totalTrib,
+          custoTotal: V + totalTrib, grossup, moeda, taxa,
+          iss_p, pis_p, cof_p, irrf_p, cide_p, iof_p, cideOn};
+}
+
+// Cálculo na Reforma por fase: durante a transição, ISS/PIS/COFINS e CBS/IBS coexistem
+// proporcionalmente; IRRF, CIDE e IOF são mantidos integralmente.
+function calcServicosReforma(){
+  const s = calcServicos();
+  const fase = document.getElementById('sv-fase')?.value || '2033';
+  const f = (typeof FASES_REFORMA!=='undefined' && FASES_REFORMA[fase]) ? FASES_REFORMA[fase] : {cbs:1, ibs:1};
+
+  const cbsPleno = (parseFloat(document.getElementById('ref-cbs')?.value)||9.9)/100;
+  const ibsPleno = (parseFloat(document.getElementById('ref-ibs')?.value)||17.7)/100;
+
+  // Fração do sistema NOVO nesta fase (0 = atual, 1 = pleno)
+  // Para serviços usamos a mesma proporção do IBS da fase
+  const fracNovo = (fase==='atual') ? 0 : (fase==='2026' ? null : f.ibs);
+
+  let ISS_f, PIS_f, COF_f, CBS_f, IBS_f;
+
+  if(fase==='atual'){
+    // Só sistema antigo
+    ISS_f = s.ISS; PIS_f = s.PIS; COF_f = s.COFINS;
+    CBS_f = 0; IBS_f = 0;
+  } else if(fase==='2026'){
+    // Fase teste: sistema antigo cheio + CBS/IBS de teste (0,9% / 0,1%)
+    ISS_f = s.ISS; PIS_f = s.PIS; COF_f = s.COFINS;
+    CBS_f = s.V * (f.cbs); // f.cbs = 0.009 (fração já é a alíquota)
+    IBS_f = s.V * (f.ibs); // f.ibs = 0.001
+  } else {
+    // Transição: antigo reduz por (1 - frac), novo entra por frac
+    const fr = f.ibs; // 0.25, 0.50, 0.75, 1
+    ISS_f = s.ISS * (1 - fr);
+    PIS_f = s.PIS * (1 - fr);
+    COF_f = s.COFINS * (1 - fr);
+    CBS_f = s.V * cbsPleno * fr;
+    IBS_f = s.V * ibsPleno * fr;
+  }
+
+  const IRRF = s.IRRF, CIDE = s.CIDE, IOF = s.IOF;
+  const totalTrib = ISS_f + PIS_f + COF_f + CBS_f + IBS_f + IRRF + CIDE + IOF;
+
+  // CBS/IBS plenos (para exibição na coluna "Reforma pura" do comparativo)
+  const CBS = s.V * cbsPleno;
+  const IBS = s.V * ibsPleno;
+
+  return {...s, fase,
+          ISS_f, PIS_f, COF_f, CBS_f, IBS_f,   // valores da fase
+          CBS, IBS,                            // CBS/IBS plenos
+          totalTribRef: totalTrib,
+          custoTotalRef: s.V + totalTrib,
+          cbs_p: cbsPleno, ibs_p: ibsPleno};
+}
+
+// Badge do regime de um imposto de serviço (vazio se integral)
+function svRegimeBadge(tid){
+  const r = (typeof svRegime!=='undefined' && svRegime[tid]) ? svRegime[tid] : 'integral';
+  if(r==='integral') return '';
+  const cores = {reducao:'#1B5FA8', suspensao:'#9A6D00', isencao:'#1A7A4A', nao_incidencia:'#8B4513'};
+  const bg    = {reducao:'rgba(27,95,168,.1)', suspensao:'rgba(201,146,42,.12)', isencao:'rgba(26,122,74,.12)', nao_incidencia:'rgba(139,69,19,.1)'};
+  const lbl   = (typeof SV_REGIME_LABEL!=='undefined') ? SV_REGIME_LABEL[r] : r;
+  return ` <span style="font-size:.6rem;font-weight:600;padding:1px 6px;border-radius:8px;background:${bg[r]};color:${cores[r]}">${lbl}</span>`;
+}
+
+function renderServicos(){
+  const corpo = document.getElementById('servicos-corpo');
+  if(!corpo) return;
+  const s = calcServicos();
+  if(!s.V){
+    corpo.innerHTML = '<div class="empty" style="padding:3rem;text-align:center"><i class="ti ti-world-cog" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>Informe o valor do serviço e a taxa de câmbio.</div>';
+    return;
+  }
+  let r   = calcServicosReforma();
+  // Quando o cenário é "atual", o comparativo mostra a reforma PLENA (2033) para referência
+  if((document.getElementById('sv-fase')?.value||'atual')==='atual'){
+    const _bk = document.getElementById('sv-fase');
+    if(_bk){ const orig=_bk.value; _bk.value='2033'; r = calcServicosReforma(); _bk.value=orig; }
+  }
+  // Atualizar info da fase
+  const faseAtualSel = document.getElementById('sv-fase')?.value||'atual';
+  const faseInfoEl = document.getElementById('sv-fase-info');
+  if(faseInfoEl && typeof FASES_REFORMA!=='undefined' && FASES_REFORMA[faseAtualSel]){
+    faseInfoEl.textContent = FASES_REFORMA[faseAtualSel].desc || '';
+  }
+  const ref = document.getElementById('refNum')?.value||'—';
+  const dt  = new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  const tipo= TIPO_SERVICO_CFG[document.getElementById('sv-tipo')?.value||'outro']?.label||'—';
+  const cargaPct = s.V>0 ? (s.totalTrib/s.V*100) : 0;
+  const _faseSel = document.getElementById('sv-fase')?.value || 'atual';
+  const faseLabel = (typeof FASES_REFORMA!=='undefined' && FASES_REFORMA[_faseSel]) ? FASES_REFORMA[_faseSel].label : 'Reforma Tributária';
+  const faseCol = _faseSel==='atual' ? 'Reforma (pleno)' : faseLabel.replace(/\s*—.*/,'');
+  const diffRef  = r.custoTotalRef - s.custoTotal;
+
+  corpo.innerHTML = `
+  <div class="rel-page">
+    <div class="rel-header">
+      <div>
+        <div class="rel-logo">Import<span>Calc</span> Brasil</div>
+        <div style="font-size:.72rem;color:var(--gray-500);margin-top:3px">Importação de Serviços · ${esc(tipo)}</div>
+      </div>
+      <div class="rel-ref"><div>Ref: ${esc(ref)}</div><strong>${dt}</strong>
+        <div style="margin-top:4px;font-size:.68rem;background:${s.grossup?'rgba(201,146,42,.1)':'rgba(27,95,168,.1)'};color:${s.grossup?'var(--gold)':'var(--blue)'};padding:2px 8px;border-radius:8px;display:inline-block">${s.grossup?'COM gross-up':'SEM gross-up'}</div>
+      </div>
+    </div>
+
+    <div class="rel-kpi-row" style="grid-template-columns:repeat(4,1fr)">
+      <div class="rel-kpi" style="border-left-color:var(--blue)"><div class="kl">Valor do Serviço</div><div class="kv">${brl(s.V)}</div><div class="ks">${s.moeda} ${s.moeda!=='BRL'?'× '+s.taxa.toFixed(4):''}</div></div>
+      <div class="rel-kpi" style="border-left-color:var(--orange)"><div class="kl">Total de Tributos</div><div class="kv" style="color:var(--orange)">${brl(s.totalTrib)}</div><div class="ks">${pctFmt(cargaPct)} sobre o serviço</div></div>
+      <div class="rel-kpi" style="border-left-color:var(--green)"><div class="kl">Custo Total</div><div class="kv" style="color:var(--green)">${brl(s.custoTotal)}</div><div class="ks">serviço + tributos</div></div>
+      <div class="rel-kpi" style="border-left-color:var(--gold)"><div class="kl">Carga Tributária</div><div class="kv" style="color:var(--gold)">${pctFmt(cargaPct)}</div><div class="ks">tributos ÷ serviço</div></div>
+    </div>
+
+    <!-- Sistema atual -->
+    <div class="rel-section">
+      <div class="rel-section-title">1. Tributos — Sistema Atual</div>
+      <table class="rel-table">
+        <thead><tr><th>Tributo</th><th class="nr">Alíquota</th><th class="nr">Base (R$)</th><th class="nr">Valor (R$)</th><th class="nr">Base Legal</th></tr></thead>
+        <tbody>
+          <tr><td>IRRF — Imposto de Renda Retido na Fonte ${svRegimeBadge('sv-irrf')}${(()=>{
+            const tr=document.getElementById('sv-tratado-aplicar')?.checked;
+            const sel=document.getElementById('sv-pais');
+            const idx=sel?parseInt(sel.value):NaN;
+            const nomePais=(!isNaN(idx)&&PAISES_TRATADO[idx])?PAISES_TRATADO[idx][0]:'';
+            return tr?`<span style="font-size:.62rem;font-weight:600;padding:1px 6px;border-radius:8px;background:rgba(26,122,74,.12);color:#1A7A4A">tratado ${esc(nomePais)}</span>`:'';
+          })()}</td><td class="nr">${pctFmt(s.irrf_p*100)}</td><td class="nr">${brl(s.baseV)}</td><td class="nr" style="color:#1B5FA8;font-weight:600">${brl(s.IRRF)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">${(()=>{
+            const tr=document.getElementById('sv-tratado-aplicar')?.checked;
+            return tr?'Isenção/redução por tratado de bitributação':'RIR/2018 · IN 1.455/2014';
+          })()}</td></tr>
+          <tr><td>ISS — Imposto Sobre Serviços${svRegimeBadge('sv-iss')}</td><td class="nr">${pctFmt(s.iss_p*100)}</td><td class="nr">${brl(s.baseV)}</td><td class="nr" style="color:#BA7517;font-weight:600">${brl(s.ISS)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">LC 116/2003</td></tr>
+          <tr><td>PIS-Importação${svRegimeBadge('sv-pis')}</td><td class="nr">${pctFmt(s.pis_p*100)}</td><td class="nr">—</td><td class="nr" style="color:#1D9E75;font-weight:600">${brl(s.PIS)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">Lei 10.865/2004 art.7º II</td></tr>
+          <tr><td>COFINS-Importação${svRegimeBadge('sv-cofins')}</td><td class="nr">${pctFmt(s.cof_p*100)}</td><td class="nr">—</td><td class="nr" style="color:#0F6E56;font-weight:600">${brl(s.COFINS)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">Lei 10.865/2004 art.7º II</td></tr>
+          ${s.cideOn?`<tr><td>CIDE — Contrib. Interv. Domínio Econômico${svRegimeBadge('sv-cide')}</td><td class="nr">${pctFmt(s.cide_p*100)}</td><td class="nr">${brl(s.baseV+s.ISS)}</td><td class="nr" style="color:#8B4513;font-weight:600">${brl(s.CIDE)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">Lei 10.168/2000</td></tr>`:''}
+          <tr><td>IOF-Câmbio${svRegimeBadge('sv-iof')}</td><td class="nr">${pctFmt(s.iof_p*100)}</td><td class="nr">${brl(s.V)}</td><td class="nr" style="color:#888;font-weight:600">${brl(s.IOF)}</td><td class="nr" style="font-size:.66rem;color:var(--gray-400)">Dec. 6.306/2007</td></tr>
+          <tr class="tot"><td colspan="3">= Total de Tributos</td><td class="nr" style="color:var(--orange)">${brl(s.totalTrib)}</td><td></td></tr>
+          <tr class="grand"><td colspan="3">= CUSTO TOTAL DO SERVIÇO</td><td class="nr">${brl(s.custoTotal)}</td><td class="nr" style="font-size:.7rem;color:var(--gold-lt)">${pctFmt(cargaPct)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Comparativo Reforma -->
+    <div class="rel-section">
+      <div class="rel-section-title">2. Comparativo — Atual × ${esc(faseLabel)}</div>
+      <table class="rel-table">
+        <thead><tr><th>Tributo</th><th class="nr">Atual (R$)</th><th class="nr">${esc(faseCol)} (R$)</th><th class="nr">Observação</th></tr></thead>
+        <tbody>
+          <tr><td>IRRF</td><td class="nr">${brl(s.IRRF)}</td><td class="nr">${brl(r.IRRF)}</td><td class="nr"><span style="font-size:.65rem;background:#eafaf1;color:#1A7A4A;padding:1px 6px;border-radius:6px">MANTIDO</span></td></tr>
+          <tr><td>ISS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.ISS)}</td><td class="nr">${r.ISS_f>0?brl(r.ISS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → IBS':r.fase==='atual'?'LC 116/2003':'transição → IBS'}</td></tr>
+          <tr><td>PIS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.PIS)}</td><td class="nr">${r.PIS_f>0?brl(r.PIS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
+          <tr><td>COFINS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.COFINS)}</td><td class="nr">${r.COF_f>0?brl(r.COF_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
+          <tr><td><strong>CBS</strong> (ex-PIS/COFINS)</td><td class="nr" style="color:var(--gray-400)">—</td><td class="nr" style="color:#C9922A;font-weight:600">${r.CBS_f>0?brl(r.CBS_f):'—'}</td><td class="nr"><span style="font-size:.65rem;background:#fef9e7;color:#9A6D00;padding:1px 6px;border-radius:6px">${r.fase==='atual'?'NÃO INCIDE':'NOVO'}</span></td></tr>
+          <tr><td><strong>IBS</strong> (ex-ISS)</td><td class="nr" style="color:var(--gray-400)">—</td><td class="nr" style="color:#BA7517;font-weight:600">${r.IBS_f>0?brl(r.IBS_f):'—'}</td><td class="nr"><span style="font-size:.65rem;background:#fef9e7;color:#9A6D00;padding:1px 6px;border-radius:6px">${r.fase==='atual'?'NÃO INCIDE':'NOVO'}</span></td></tr>
+          ${s.cideOn?`<tr><td>CIDE</td><td class="nr">${brl(s.CIDE)}</td><td class="nr">${brl(r.CIDE)}</td><td class="nr"><span style="font-size:.65rem;background:#eafaf1;color:#1A7A4A;padding:1px 6px;border-radius:6px">MANTIDO</span></td></tr>`:''}
+          <tr><td>IOF-Câmbio</td><td class="nr">${brl(s.IOF)}</td><td class="nr">${brl(r.IOF)}</td><td class="nr"><span style="font-size:.65rem;color:var(--gray-400)">em discussão</span></td></tr>
+          <tr><td><strong>Total Tributos</strong></td><td class="nr" style="font-weight:700;color:var(--orange)">${brl(s.totalTrib)}</td><td class="nr" style="font-weight:700;color:var(--orange)">${brl(r.totalTribRef)}</td><td class="nr" style="font-weight:700;color:${diffRef>=0?'var(--orange)':'var(--green)'}">${diffRef>=0?'+':''}${brl(Math.abs(diffRef))}</td></tr>
+          <tr class="grand"><td>= CUSTO TOTAL</td><td class="nr">${brl(s.custoTotal)}</td><td class="nr">${brl(r.custoTotalRef)}</td><td class="nr" style="font-size:.7rem;color:${diffRef>=0?'var(--gold-lt)':'#7FFFD4'}">${diffRef>=0?'+':''}${brl(Math.abs(diffRef))}</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:.66rem;color:var(--gray-400);margin-top:.5rem">Cenário simulado: <strong>${esc(faseLabel)}</strong>. ${r.fase!=='atual'&&r.fase!=='2033'?'Durante a transição, ISS/PIS/COFINS reduzem proporcionalmente enquanto CBS/IBS aumentam.':''}</div>
+    </div>
+
+    <!-- Gráfico: Custo do serviço por fase de transição -->
+    <div style="background:var(--gray-100);border-radius:var(--radius-md);padding:.75rem;margin:1.5rem 0">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.5rem">
+        <i class="ti ti-timeline"></i> Custo Total do Serviço por Fase de Transição (2025 → 2033)
+        <span style="font-weight:400;text-transform:none;color:var(--gray-400);margin-left:6px">— EC 132/2023 · LC 214/2025</span>
+      </div>
+      <div style="position:relative;height:250px"><canvas id="ch-servicos-fases"></canvas></div>
+      <div style="font-size:.62rem;color:var(--gray-400);margin-top:.4rem;line-height:1.5">
+        Cada barra mostra o custo total do serviço conforme a alíquota de CBS/IBS vigente em cada fase. ISS, PIS e COFINS são substituídos progressivamente por CBS e IBS; IRRF, CIDE e IOF são mantidos.
+      </div>
+    </div>
+
+    <div class="rel-footer">
+      <strong>ImportCalc Brasil</strong> — Importação de Serviços · ${dt} · Ref: ${esc(ref)}<br>
+      Base legal: Lei 10.865/2004 · Lei 10.168/2000 · LC 116/2003 · RIR/2018 · Dec. 6.306/2007 · EC 132/2023 · LC 214/2025<br>
+      ${s.grossup?'Cálculo COM gross-up (importador assume tributos retidos — bases reajustadas por dentro).':'Cálculo SEM gross-up (tributos retidos do prestador).'} Valores estimativos.
+    </div>
+  </div>`;
+
+  // Renderizar gráfico de fases dos serviços
+  setTimeout(()=>renderChartsServicos(), 100);
+}
+
+// ── Gráfico de fases de transição — Serviços ──
+function renderChartsServicos(){
+  if(typeof Chart === 'undefined') return;
+  const s = calcServicos();
+  if(!s.V) return;
+  const el = document.getElementById('ch-servicos-fases');
+  if(!el) return;
+
+  destroyChart('servicos-fases');
+
+  const CBS_PLENO = parseFloat(document.getElementById('ref-cbs')?.value)||9.9;
+  const IBS_PLENO = parseFloat(document.getElementById('ref-ibs')?.value)||17.7;
+
+  // Tributos mantidos em todas as fases (IRRF, CIDE, IOF)
+  const mantidos = s.IRRF + s.CIDE + s.IOF;
+  // Sistema atual: ISS+PIS+COFINS
+  const atualISSPC = s.ISS + s.PIS + s.COFINS;
+
+  // Custo do serviço por fase
+  // CBS/IBS por fora sobre o valor do serviço (V)
+  function custoServicoFase(cbsP, ibsP, atual){
+    if(atual) return s.V + s.totalTrib;
+    const CBS = s.V * (cbsP/100);
+    const IBS = s.V * (ibsP/100);
+    return s.V + mantidos + CBS + IBS;
+  }
+
+  const fases = [
+    {lbl:['Atual','2025'], atual:true},
+    {lbl:['2026','Teste'], cbs:0.9, ibs:0.1},
+    {lbl:['2027','25%'],   cbs:CBS_PLENO*0.25, ibs:IBS_PLENO*0.25},
+    {lbl:['2028','25%'],   cbs:CBS_PLENO*0.25, ibs:IBS_PLENO*0.25},
+    {lbl:['2029','50%'],   cbs:CBS_PLENO*0.50, ibs:IBS_PLENO*0.50},
+    {lbl:['2030','75%'],   cbs:CBS_PLENO*0.75, ibs:IBS_PLENO*0.75},
+    {lbl:['2033','Pleno'], cbs:CBS_PLENO,      ibs:IBS_PLENO},
+  ];
+
+  const valores = fases.map(f=> f.atual ? custoServicoFase(0,0,true) : custoServicoFase(f.cbs,f.ibs,false));
+  const baseAtual = valores[0];
+  const cores = fases.map((f,i)=> f.atual ? '#C96A1A'
+    : `rgba(${Math.round(27+(201-27)*(i/6))},${Math.round(95+(146-95)*(i/6))},${Math.round(168-(168-42)*(i/6))},0.8)`);
+
+  charts['servicos-fases'] = new Chart(el,{
+    type:'bar',
+    data:{ labels:fases.map(f=>f.lbl), datasets:[{
+      label:'Custo Total do Serviço', data:valores,
+      backgroundColor:cores, borderRadius:5, borderSkipped:false }]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false},
+        tooltip:{callbacks:{
+          title:items=>Array.isArray(items[0].label)?items[0].label.join(' '):items[0].label,
+          label:ctx=>{
+            const d=ctx.raw-baseAtual;
+            const pct=baseAtual>0?((d/baseAtual)*100).toFixed(1):0;
+            return [`Custo: ${brl(ctx.raw)}`, d!==0?`vs atual: ${d>0?'+':''}${brl(d)} (${d>0?'+':''}${pct}%)`:'Sistema vigente'];
+          }
+        }}
+      },
+      scales:{
+        y:{ticks:{callback:v=>brlShort(v),font:{size:10}}, grid:{color:'rgba(0,0,0,.04)'}, title:{display:true,text:'Custo Total (R$)',font:{size:10}}},
+        x:{ticks:{font:{size:9.5}}, grid:{display:false}}
+      }
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════
+// MANUAL DE CÁLCULOS — Importação de Serviços (didático "para dummies")
+// ══════════════════════════════════════════════════════════════════
+function abrirManualServicos(){
+  const win = window.open('','_blank','width=1000,height=820,scrollbars=yes');
+  if(!win){ alert('Permita pop-ups para abrir o Manual de Cálculos.'); return; }
+  win.document.write(`<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Cálculos — Importação de Serviços</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;color:#222;background:#f0f2f5;padding:20px;line-height:1.6}
+  .page{background:#fff;max-width:880px;margin:0 auto;border-radius:10px;box-shadow:0 2px 24px rgba(0,0,0,.1);overflow:hidden}
+  .hdr{background:linear-gradient(135deg,#0B1D35,#1a3a6a);color:#fff;padding:26px 34px}
+  .logo{font-family:Georgia,serif;font-size:21px;font-weight:700}.logo span{color:#C9922A}
+  .hdr h1{font-size:22px;margin-top:10px;line-height:1.25}
+  .hdr .sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:6px}
+  .content{padding:26px 34px}
+  .lead{background:#eef4fb;border-left:3px solid #1B5FA8;border-radius:6px;padding:12px 16px;margin-bottom:20px;font-size:13px}
+  .lead b{color:#1B5FA8}
+  .ex-card{background:#f5f6f8;border-radius:8px;padding:4px 0;margin-bottom:22px;border:1px solid #e8eaed}
+  .ex-card table{width:100%;border-collapse:collapse}
+  .ex-card td{padding:7px 14px;border-bottom:1px solid #e8eaed;font-size:13px}
+  .ex-card tr:last-child td{border-bottom:none}
+  .ex-card td:first-child{font-weight:600;width:35%;color:#0B1D35}
+  .secbar{color:#fff;font-size:15px;font-weight:700;padding:9px 16px;border-radius:6px;margin:22px 0 12px}
+  .secbar .n{color:#E8B44A;margin-right:8px}
+  .desc{margin:8px 0;color:#333}
+  .desc b{color:#0B1D35}
+  h3{font-size:13px;color:#0B1D35;margin:12px 0 4px}
+  .formula{background:#0B1D35;color:#E8E8E8;font-family:'Consolas','Courier New',monospace;font-size:13px;padding:14px 18px;border-radius:8px;margin:10px 0;line-height:1.7;text-align:center;overflow-x:auto}
+  .formula b{color:#E8B44A}
+  .formula .c{color:#7f8c9a}
+  .box{border-radius:8px;padding:11px 15px;margin:12px 0;font-size:12.5px;line-height:1.6}
+  .box-t{font-weight:700;margin-bottom:4px;display:block}
+  .green{background:#eafaf1;border-left:3px solid #1A7A4A}.green .box-t{color:#1A7A4A}
+  .blue{background:#eef4fb;border-left:3px solid #1B5FA8}.blue .box-t{color:#1B5FA8}
+  .red{background:#fdecea;border-left:3px solid #C96A1A}.red .box-t{color:#C96A1A}
+  .gold{background:#fdf6e9;border-left:3px solid #C9922A}.gold .box-t{color:#9A6D00}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+  table.data th{background:#0B1D35;color:#fff;padding:7px 10px;text-align:left;font-size:11px}
+  table.data td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+  table.data tr:nth-child(even) td{background:#fafafa}
+  table.total{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  table.total td{padding:7px 14px;border-bottom:1px solid #eee}
+  table.total td:last-child{text-align:right}
+  table.total .tot td{font-weight:700;background:#f0f4f8}
+  table.total .grand td{font-weight:700;background:#1A7A4A;color:#fff;font-size:14px}
+  .foot{font-size:10.5px;color:#999;margin-top:24px;padding-top:14px;border-top:1px solid #eee;line-height:1.7}
+  .noprint{margin-bottom:14px}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none}.noprint{display:none}}
+</style></head><body>
+<div class="page">
+<div class="hdr">
+  <div class="logo">Import<span>Calc</span> Brasil</div>
+  <h1>Como Funcionam os Impostos na Importação de Serviços</h1>
+  <div class="sub">Manual de Cálculos — guia simples, passo a passo, com exemplo de verdade</div>
+</div>
+<div class="content">
+
+<div class="noprint" style="text-align:right">
+  <button onclick="window.print()" style="padding:6px 14px;background:#0B1D35;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px">🖨 Imprimir / Salvar PDF</button>
+</div>
+
+<div class="lead"><b>★ A ideia em uma frase:</b> quando uma empresa brasileira paga por um serviço de fora
+(software, consultoria, royalties...), o governo cobra <b>até seis impostos diferentes</b> sobre esse
+pagamento. Cada um tem sua própria "régua" (base de cálculo) e pode ter regras especiais.</div>
+
+<div class="ex-card"><table>
+  <tr><td>Serviço contratado</td><td>Consultoria técnica dos EUA</td></tr>
+  <tr><td>Valor</td><td>USD 10.000</td></tr>
+  <tr><td>Câmbio</td><td>R$ 5,00 por dólar</td></tr>
+  <tr><td>Valor em reais</td><td><b>R$ 50.000,00</b> (é sobre esse valor que tudo começa)</td></tr>
+</table></div>
+<div style="font-size:11px;color:#888;margin-bottom:6px">Alíquotas: ISS 5% · PIS 1,65% · COFINS 7,6% · IRRF 15% · CIDE 10% · IOF 3,5%</div>
+
+<div class="secbar" style="background:#0B1D35"><span class="n">1</span> IRRF — Imposto de Renda Retido na Fonte</div>
+<div class="desc"><b>Régua (base):</b> o valor que você manda para o exterior. Tem uma pegadinha chamada "gross-up".</div>
+<h3>Jeito 1 — Sem gross-up (imposto descontado de quem recebe lá fora)</h3>
+<div class="formula"><b>IRRF</b> = 50.000 × 15% = <b>R$ 7.500</b></div>
+<h3>Jeito 2 — Com gross-up (a empresa assume o imposto, a base "infla")</h3>
+<div class="formula"><b>Base</b> = 50.000 ÷ (1 − 0,15) = 58.823,53<br><b>IRRF</b> = 58.823,53 × 15% = <b>R$ 8.823,53</b></div>
+<div class="box blue"><span class="box-t">? Por que dividir por (1 − 0,15)?</span>No gross-up o prestador precisa receber os R$ 50.000 "limpos". Como o governo tira 15%, você parte de um valor maior para que, após o desconto, ainda sobrem os 50 mil.</div>
+
+<div class="secbar" style="background:#0B1D35"><span class="n">2</span> ISS — Imposto Sobre Serviços</div>
+<div class="desc"><b>Régua (base):</b> o valor do serviço. Imposto da cidade, normalmente 2% a 5%.</div>
+<div class="formula"><b>ISS</b> = 50.000 × 5% = <b>R$ 2.500</b></div>
+
+<div class="secbar" style="background:#0B1D35"><span class="n">3</span> PIS e COFINS — o cálculo "por dentro"</div>
+<div class="desc"><b>Régua (base):</b> aqui complica. A base é o valor <b>+ ISS + os próprios PIS e COFINS</b>. O imposto entra na conta dele mesmo.</div>
+<div class="formula"><span class="c">// base "por dentro"</span><br><b>Base</b> = (50.000 + 2.500) ÷ (1 − 0,0165 − 0,076) = 57.851,24<br><br><b>PIS</b> = 57.851,24 × 1,65% = <b>R$ 954,55</b><br><b>COFINS</b> = 57.851,24 × 7,60% = <b>R$ 4.396,69</b></div>
+<div class="box red"><span class="box-t">! Fique de olho</span>Como a base é "inflada", a alíquota que você paga de verdade fica maior que a da tabela. É o efeito do "por dentro".</div>
+
+<div class="secbar" style="background:#0B1D35"><span class="n">4</span> CIDE — Contribuição de Intervenção no Domínio Econômico</div>
+<div class="desc"><b>Régua (base):</b> o valor + o ISS. São 10%, e só incide em serviços técnicos ou com transferência de tecnologia.</div>
+<div class="formula"><b>CIDE</b> = (50.000 + 2.500) × 10% = <b>R$ 5.250</b></div>
+
+<div class="secbar" style="background:#0B1D35"><span class="n">5</span> IOF-Câmbio</div>
+<div class="desc"><b>Régua (base):</b> o valor da remessa (o quanto sai do Brasil em câmbio).</div>
+<div class="formula"><b>IOF</b> = 50.000 × 3,5% = <b>R$ 1.750</b></div>
+
+<div class="secbar" style="background:#1A7A4A"><span class="n">=</span> Juntando tudo (sem gross-up)</div>
+<table class="total">
+  <tr><td>IRRF</td><td>R$ 7.500,00</td></tr>
+  <tr><td>ISS</td><td>R$ 2.500,00</td></tr>
+  <tr><td>PIS</td><td>R$ 954,55</td></tr>
+  <tr><td>COFINS</td><td>R$ 4.396,69</td></tr>
+  <tr><td>CIDE</td><td>R$ 5.250,00</td></tr>
+  <tr><td>IOF</td><td>R$ 1.750,00</td></tr>
+  <tr class="tot"><td>TOTAL DE IMPOSTOS</td><td>R$ 22.351,24</td></tr>
+  <tr class="grand"><td>CUSTO TOTAL (serviço + impostos)</td><td>R$ 72.351,24</td></tr>
+</table>
+<div class="desc" style="text-align:center">A carga total é de cerca de <b>44,7%</b> sobre o valor do serviço. Quase metade do que você paga vira imposto!</div>
+
+<div class="secbar" style="background:#1A7A4A"><span class="n">6</span> Quando cada imposto NÃO incide</div>
+<div class="desc">Nem sempre todos os impostos são cobrados. Há situações em que a lei não os alcança:</div>
+<table class="data">
+  <tr><th style="width:18%">Imposto</th><th>Quando NÃO incide</th></tr>
+  <tr><td><b>ISS</b></td><td>Quando o serviço é feito no exterior <b>e</b> o resultado também ocorre fora do Brasil. Royalties de direitos autorais não estão na lista da LC 116 (não incide); já software/licença está na lista (incide).</td></tr>
+  <tr><td><b>PIS e COFINS</b></td><td>Só incidem se o serviço for feito no Brasil, ou feito no exterior mas com <b>resultado no Brasil</b>. Se for executado e consumido inteiramente lá fora, não incidem (ex.: montagem de equipamento que fica no exterior).</td></tr>
+  <tr><td><b>CIDE</b></td><td>Só incide em tecnologia, assistência técnica, serviços técnicos especializados, assistência administrativa e licença de marcas/patentes. Consultoria comum e royalties sem tecnologia <b>não</b> pagam CIDE.</td></tr>
+</table>
+<div class="box blue"><span class="box-t">&gt; No simulador</span>Cada imposto tem um seletor de regime: <b>Integral</b> (cheio), <b>Redução</b> (alíquota menor), <b>Suspensão</b>, <b>Isenção</b> e <b>Não incidência</b>. Os três últimos zeram o imposto. Use "Não incidência" quando a lei não alcança; "Isenção" para dispensas por lei ou decisão judicial.</div>
+
+<div class="secbar" style="background:#C9922A"><span class="n">7</span> Tratados entre países (zerar o IRRF)</div>
+<div class="desc">O Brasil tem acordos com <b>42 países</b> para evitar que o mesmo dinheiro seja tributado duas vezes. Em muitos casos, serviços técnicos <b>sem transferência de tecnologia</b> são tributados só no país de origem — então o IRRF no Brasil pode cair a <b>0%</b>.</div>
+<div class="box red"><span class="box-t">! Atenção</span>Cada tratado tem regras próprias — alguns dão isenção total, outros só uma alíquota menor. EUA, Reino Unido e Alemanha não têm tratado em vigor, mas existe "reciprocidade" reconhecida. Sempre confira o texto do acordo do país específico.</div>
+
+<div class="secbar" style="background:#C9922A"><span class="n">8</span> A Reforma Tributária (CBS e IBS) e as fases</div>
+<div class="desc">Na Reforma, três impostos (ISS, PIS e COFINS) <b>desaparecem</b> e viram dois novos: <b>CBS</b> e <b>IBS</b>. IRRF, CIDE e IOF continuam. A diferença: CBS e IBS são "por fora" (sobre o valor limpo).</div>
+<div class="formula"><b>Base</b> = 50.000 (valor do serviço, limpo)<br><b>CBS</b> = 50.000 × 9,9% = <b>R$ 4.950</b><br><b>IBS</b> = 50.000 × 17,7% = <b>R$ 8.850</b></div>
+<div class="desc"><b>A mudança é gradual</b> — acontece por fases, de 2025 a 2033:</div>
+<table class="data">
+  <tr><th style="width:20%">Fase</th><th>O que acontece</th></tr>
+  <tr><td><b>2025</b></td><td>Só o sistema atual (ISS, PIS, COFINS)</td></tr>
+  <tr><td><b>2026</b></td><td>Sistema atual + um "test drive" de CBS (0,9%) e IBS (0,1%)</td></tr>
+  <tr><td><b>2027–2032</b></td><td>Transição: ISS/PIS/COFINS diminuem e CBS/IBS aumentam aos poucos</td></tr>
+  <tr><td><b>2033</b></td><td>Só o sistema novo (CBS + IBS). ISS, PIS e COFINS extintos</td></tr>
+</table>
+<div class="box blue"><span class="box-t">★ O resumo que importa</span>Os impostos de hoje (PIS/COFINS) usam base "por dentro" — mais pesada. Os novos (CBS/IBS) são "por fora" — mais simples. No simulador você escolhe a fase (2025 a 2033) e vê o custo do serviço em cada ano, com um gráfico comparando tudo.</div>
+
+<div class="foot">
+  <b>ImportCalc Brasil</b> — Material didático de caráter estimativo.
+  Base legal: Lei 10.865/2004 (PIS/COFINS) · Lei 10.168/2000 + Dec. 4.195/2002 (CIDE) · LC 116/2003 (ISS) · RIR/2018 (IRRF) · Dec. 6.306/2007 (IOF) · EC 132/2023 e LC 214/2025 (CBS/IBS).<br>
+  A tributação de serviços tem muita discussão judicial — confirme com um contador ou advogado tributarista antes de uma operação real. Alíquotas de CBS/IBS são estimativas sujeitas à definição em lei.
+</div>
+
+</div></div>
+</body></html>`);
+  win.document.close();
+}
+
+function gerarPDFServicos(){
+  if(!calcServicos().V){ alert('Informe o valor do serviço antes de gerar o PDF.'); return; }
+  renderServicos();
+  setTimeout(()=>{
+    const ref=document.getElementById('refNum')?.value||'';
+    const win=abrirRelatorioEmJanela('servicos-corpo','Servicos '+ref+' — ImportCalc Brasil');
+    if(win) setTimeout(()=>{win.focus();win.print();},600);
+  },250);
+}
+
+function gerarExcelServicos(){
+  const s=calcServicos();
+  if(!s.V){ alert('Informe o valor do serviço antes de exportar.'); return; }
+  if(typeof XLSX==='undefined'){ _garantirXLSX(gerarExcelServicos); return; }
+  const r=calcServicosReforma();
+  const ref=document.getElementById('refNum')?.value||'—';
+  const data=new Date().toLocaleDateString('pt-BR');
+  const wb=XLSX.utils.book_new();
+  const aoa=[
+    ['IMPORTCALC BRASIL — IMPORTAÇÃO DE SERVIÇOS'],
+    ['Referência:',ref,'','Data:',data],
+    ['Valor do serviço:',s.V,'Moeda:',s.moeda,'Gross-up:',s.grossup?'Sim':'Não'],
+    [],
+    ['SISTEMA ATUAL'],
+    ['Tributo','Alíquota (%)','Valor (R$)'],
+    ['IRRF',s.irrf_p*100,s.IRRF],
+    ['ISS',s.iss_p*100,s.ISS],
+    ['PIS-Importação',s.pis_p*100,s.PIS],
+    ['COFINS-Importação',s.cof_p*100,s.COFINS],
+  ];
+  if(s.cideOn) aoa.push(['CIDE',s.cide_p*100,s.CIDE]);
+  aoa.push(['IOF-Câmbio',s.iof_p*100,s.IOF]);
+  aoa.push(['Total Tributos','',s.totalTrib]);
+  aoa.push(['= CUSTO TOTAL','',s.custoTotal]);
+  aoa.push([]);
+  aoa.push(['COMPARATIVO REFORMA (EC 132/2023)']);
+  aoa.push(['Tributo','Atual (R$)','Reforma (R$)']);
+  aoa.push(['IRRF',s.IRRF,r.IRRF]);
+  aoa.push(['ISS → IBS',s.ISS,0]);
+  aoa.push(['PIS → CBS',s.PIS,0]);
+  aoa.push(['COFINS → CBS',s.COFINS,0]);
+  aoa.push(['CBS',0,r.CBS]);
+  aoa.push(['IBS',0,r.IBS]);
+  if(s.cideOn) aoa.push(['CIDE',s.CIDE,r.CIDE]);
+  aoa.push(['IOF',s.IOF,r.IOF]);
+  aoa.push(['Total Tributos',s.totalTrib,r.totalTribRef]);
+  aoa.push(['= CUSTO TOTAL',s.custoTotal,r.custoTotalRef]);
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:38},{wch:16},{wch:16},{wch:10},{wch:12},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,'Importação de Serviços',ws);
+  _baixarXLSX(wb,`ImportCalc_Servicos_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
 }
 
 function renderReforma(){
@@ -6594,7 +7815,7 @@ function abrirRelatorioEmJanela(corpoId, titulo){
   const win = window.open('','_blank','width=1100,height=800,scrollbars=yes');
   if(!win){ alert('Permita pop-ups para gerar o relatório.'); return null; }
   win.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">'+
-    '<title>'+titulo+'</title>'+
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>'+titulo+'</title>'+
     '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">'+
     '<style>'+_cssRelatorio()+'</style></head><body>'+
     corpo.innerHTML+
@@ -6605,7 +7826,7 @@ function abrirRelatorioEmJanela(corpoId, titulo){
 
 function imprimirPaginaCorrente(){
   // Descobrir qual aba está visível
-  const abas = ['dados','itens','desp','result','final','reforma','graficos'];
+  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -6632,7 +7853,7 @@ function imprimirPaginaCorrente(){
 
 function gerarPDFPaginaCorrente(){
   // Descobrir aba ativa
-  const abas = ['dados','itens','desp','result','final','reforma','graficos'];
+  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -7113,15 +8334,16 @@ function renderPctTable(CIF, IMP, DESP, LANDED){
 
 // ── Tabs ─────────────────────────────────────────
 function setTab(t){
-  ['dados','itens','desp','result','final','reforma','graficos'].forEach(x=>{
+  ['dados','itens','desp','result','final','reforma','servicos','graficos'].forEach(x=>{
     document.getElementById('tab-'+x).style.display = x===t?'':'none';
   });
   document.querySelectorAll('.tab-btn').forEach((el,i)=>{
-    el.classList.toggle('on', ['dados','itens','desp','result','final','reforma','graficos'][i]===t);
+    el.classList.toggle('on', ['dados','itens','desp','result','final','reforma','servicos','graficos'][i]===t);
   });
   if(t==='result'||t==='graficos'){ calc(); renderCharts(); }
   if(t==='final'){ calc(); renderCustoFinal(); }
   if(t==='reforma'){ calc(); renderReforma(); }
+  if(t==='servicos'){ popularPaisesTratado(); renderServicos(); }
 }
 
 // ── Ref ───────────────────────────────────────────
@@ -8027,7 +9249,7 @@ function gerarPDF(){
   const win = window.open('','_blank','width=1100,height=800');
   win.document.write(`<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8">
-<title>ImportCalc Brasil — ${ref}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ImportCalc Brasil — ${ref}</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:11.5px;color:#1a1a1a;background:#f0f2f5;padding:20px}
@@ -8243,7 +9465,7 @@ function _garantirXLSX(callback){
 
 // Dispatcher — detecta aba ativa e exporta o Excel correspondente
 function gerarExcel(){
-  const abas = ['dados','itens','desp','result','final','reforma','graficos'];
+  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
