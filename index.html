@@ -6964,11 +6964,6 @@ function renderServicos(){
     return;
   }
   let r   = calcServicosReforma();
-  // Quando o cenário é "atual", o comparativo mostra a reforma PLENA (2033) para referência
-  if((document.getElementById('sv-fase')?.value||'atual')==='atual'){
-    const _bk = document.getElementById('sv-fase');
-    if(_bk){ const orig=_bk.value; _bk.value='2033'; r = calcServicosReforma(); _bk.value=orig; }
-  }
   // Atualizar info da fase
   const faseAtualSel = document.getElementById('sv-fase')?.value||'atual';
   const faseInfoEl = document.getElementById('sv-fase-info');
