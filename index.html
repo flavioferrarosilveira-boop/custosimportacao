@@ -711,6 +711,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     <button class="tab-btn" onclick="setTab('desp')" role="tab"><i class="ti ti-receipt"></i> <span>Despesas</span></button>
     <button class="tab-btn" onclick="setTab('result')" role="tab"><i class="ti ti-calculator"></i> <span>Custo Detalhado</span></button>
     <button class="tab-btn" onclick="setTab('final')" role="tab"><i class="ti ti-file-invoice"></i> <span>Custo Final</span></button>
+    <button class="tab-btn" onclick="setTab('fiscal')" role="tab"><i class="ti ti-scale"></i><span>Simulação fiscal</span></button>
     <button class="tab-btn" onclick="setTab('reforma')" role="tab"><i class="ti ti-refresh-alert" style="color:var(--gold-lt)"></i> <span>Reforma Tributária</span></button>
     <button class="tab-btn" onclick="setTab('servicos')" role="tab"><i class="ti ti-world-cog" style="color:#7EC4F8"></i> <span>Serviços</span></button>
     <button class="tab-btn" onclick="setTab('graficos')" role="tab"><i class="ti ti-chart-pie"></i> <span>Gráficos</span></button>
@@ -2071,6 +2072,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   <!-- ═══ TAB CARGA ═══ -->
   <div id="tab-itens" style="display:none">
+<div class="fx-note"><b>Conferência fiscal</b> · A busca de alíquotas exige os oito dígitos da NCM. A tabela local é indicativa. Sem cobertura, campos ausentes contam como zero. Confira II, IPI, PIS, Cofins e ICMS antes de usar os totais. <button type="button" onclick="setTab('fiscal')">Simular por UF e calcular créditos →</button></div>
 
     <!-- Card: Regimes Tributários -->
     <div class="card" style="margin-bottom:.75rem">
@@ -2476,6 +2478,54 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   </div>
 
   <!-- ═══ TAB REFORMA TRIBUTÁRIA ═══ -->
+<style>
+@media screen{
+.hero{background:linear-gradient(115deg,#0a253e,#145067)}
+.hero-text p{color:#d2e3ec}
+.site-header{background:#0a253e}
+.tab-btn:focus-visible{outline:3px solid #24ad97;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.hero-globe{animation:none}}
+}
+.tabs-bar{overflow-x:auto;box-shadow:0 3px 14px #102b4910}
+.tab-btn{min-height:42px;white-space:nowrap;padding-inline:10px}
+.tab-btn.on{background:#123851;box-shadow:inset 0 -3px #34cbb0}
+#tab-fiscal{font:14px/1.52 system-ui;color:#16354b;margin:20px auto}
+#tab-fiscal *{box-sizing:border-box}
+.fx-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:25px 28px;background:linear-gradient(115deg,#0a253e,#145067);color:white;border-radius:18px}
+.fx-intro h2{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:4px 0}
+#tab-fiscal small{letter-spacing:1.6px;color:#86ebd2;font-weight:700;font-size:11px}
+#tab-fiscal button{background:#85efd1;color:#092d3f;border:0;cursor:pointer;font:600 14px system-ui;padding:12px 17px;border-radius:10px;margin-top:14px}
+.fx-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:18px;align-items:start;margin-top:18px}
+#tab-fiscal fieldset,#tab-fiscal details,.fx-note{min-width:0;margin:0 0 16px;border:1px solid #dbe4eb;background:white;border-radius:15px;padding:20px;box-shadow:0 5px 16px #12385106}
+#tab-fiscal legend{float:left;width:100%;font-size:17px;font-weight:700;margin-bottom:16px}
+.fx-grid{display:grid;clear:both;grid-template-columns:repeat(auto-fit,minmax(153px,1fr));gap:14px}
+#tab-fiscal label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:12px;letter-spacing:0;text-transform:none;color:#39566a;font-weight:600}
+#tab-fiscal input,#tab-fiscal select{width:100%;min-width:0;font:15px system-ui;color:#11324c;background:#f7fafc;border:1px solid #cad8e0;padding:9px;border-radius:8px;height:42px}
+#tab-fiscal :disabled{opacity:.48}
+#tab-fiscal :focus-visible{outline:3px solid #24ad97}
+#tab-fiscal input:invalid{border-color:#b23e22}
+#tab-fiscal p{font-size:13px;line-height:1.55;margin:14px 0 0;color:#546b7d}
+#fx-out{background:#0d2c43;color:white;padding:22px;border-radius:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fx-out strong{display:block;font-size:clamp(23px,2.4vw,33px);margin:5px 0}
+#fx-out p{color:#c1d7e4}
+.fx-line{display:flex;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff19;font-size:13px}
+.fx-line b{text-align:right}
+.fx-line:nth-last-of-type(-n+3){color:#85efd1}
+.fx-bar{height:7px;background:#f4bd66;overflow:hidden;border-radius:7px;margin:10px 0 14px}
+.fx-bar div{background:#85efd1;height:100%}
+#fx-ncm{white-space:pre-line;overflow-wrap:anywhere}
+#tab-fiscal summary{cursor:pointer;font-weight:600}
+.fx-note{font-size:13px;margin:12px 0;color:#435b70}
+@media(max-width:810px){.fx-layout{grid-template-columns:minmax(0,1fr)}.fx-intro{padding:18px}.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tab-fiscal input{font-size:16px}}
+</style>
+<section id="tab-fiscal" style="display:none">
+<div class="fx-intro"><div><small>IMPORTCALC &nbsp; / &nbsp; BENS</small><h2>Simulação fiscal</h2>Compare o caixa de hoje com o custo após créditos.</div><button onclick="fiscalEl('form').innerHTML='';abrirFiscal()">Restaurar parâmetros</button></div>
+<div class="fx-layout"><div>
+<details open><summary>Dados da carga e premissas</summary><p id="fx-ncm"></p>
+<p>Simulação separada do orçamento original para bens com o mesmo tratamento fiscal. As regras incidem sobre toda a carga e substituem o ICMS de cada item. Para mercadorias com benefícios ou incidências diferentes, simule separadamente. Não repita encargos já lançados nas despesas.</p>
+<p>Confira as referências no <a href="https://portalunico.siscomex.gov.br/classif/" target="_blank" rel="noopener">Classif</a>, no <a href="https://www.confaz.fazenda.gov.br/legislacao" target="_blank" rel="noopener">Confaz</a> e na <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank" rel="noopener">LC 214, arts. 69, 348 e 434</a>.</p></details>
+<form id="fx-form"></form></div><aside id="fx-out" aria-live="polite"></aside></div>
+</section>
   <div id="tab-reforma" style="display:none">
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
@@ -3638,20 +3688,10 @@ const NCM_DB = {
 };
 
 function ncmAlq(ncm){
-  const raw = (ncm||'').replace(/[^0-9]/g,'').slice(0,8);
-  if(raw.length < 8) return null;
+  const raw = String(ncm||'').replace(/[^0-9]/g,'');
+  if(raw.length !== 8) return null;
   // Busca exata
   if(NCM_DB[raw]) return NCM_DB[raw];
-  // Busca por subposição (6 dígitos)
-  const sub6 = raw.slice(0,6);
-  for(const k of Object.keys(NCM_DB)){
-    if(k.startsWith(sub6)) return NCM_DB[k];
-  }
-  // Busca por posição (4 dígitos)
-  const sub4 = raw.slice(0,4);
-  for(const k of Object.keys(NCM_DB)){
-    if(k.startsWith(sub4)) return NCM_DB[k];
-  }
   return null;
 }
 
@@ -4304,7 +4344,7 @@ function autoFillNcm(i){
     itens[i].ipi_p  = alq[1];
     itens[i].pis_p  = alq[2];
     itens[i].cof_p  = alq[3];
-    itens[i].icms_p = alq[4];
+
   }
 }
 
@@ -4319,7 +4359,7 @@ function alqItem(it){
     ipi_p : it.ipi_p  !== undefined ? Number(it.ipi_p)  : (alq ? alq[1] : 0),
     pis_p : it.pis_p  !== undefined ? Number(it.pis_p)  : (alq ? alq[2] : 0),
     cof_p : it.cof_p  !== undefined ? Number(it.cof_p)  : (alq ? alq[3] : 0),
-    icms_p: it.icms_p !== undefined ? Number(it.icms_p) : (alq ? alq[4] : 0),
+    icms_p: it.icms_p !== undefined ? Number(it.icms_p) : 0,
   };
 }
 
@@ -5319,7 +5359,7 @@ async function ncmBuscarCodigo(codigo){
     .slice(0,10)
     .map(([k,v])=>({
       codigo:k, descricao: NCM_DESC[k]||'(base local TEC)',
-      ii:v[0], ipi:v[1], pis:v[2]||2.10, cof:v[3]||9.65, fonte:'local'
+      ii:v[0], ipi:v[1], pis:v[2]??2.10, cof:v[3]??9.65, fonte:'local'
     }));
 
   ncmCache[key] = localResults;
@@ -5365,7 +5405,7 @@ async function ncmBuscar(i, raw, val){
   if(raw.length >= 4){
     const prefix = raw.slice(0,raw.length);
     const locais = Object.entries(NCM_DB)
-      .filter(([k])=>k.startsWith(prefix.slice(0,4)))
+      .filter(([k])=>k.startsWith(prefix))
       .slice(0,8)
       .map(([k,v])=>({
         codigo: k,
@@ -5385,6 +5425,8 @@ async function ncmBuscar(i, raw, val){
     }
   }
 
+  if(!dd.isConnected || document.getElementById('ncm-input-'+i)?.value.replace(/\D/g,'')!==raw)return;
+  resultados=resultados.filter(v=>/^\d{8}$/.test(v.codigo)&&v.codigo.startsWith(raw));
   if(!resultados.length){
     dd.innerHTML = '<div class="ncm-loading">Nenhum NCM encontrado</div>';
     return;
@@ -5394,8 +5436,8 @@ async function ncmBuscar(i, raw, val){
     const codFmt = fmtNCM(r.codigo);
     const iiStr  = r.ii >= 0  ? r.ii.toFixed(1)+'%' : '—';
     const ipiStr = r.ipi >= 0 ? r.ipi.toFixed(1)+'%' : '—';
-    const badge  = r.fonte==='api'
-      ? '<span class="ncm-badge ncm-badge-api">RF</span>'
+    const badge  = r.fonte!=='local'
+      ? '<span class="ncm-badge ncm-badge-api">Consulta</span>'
       : '<span class="ncm-badge ncm-badge-local">local</span>';
     return `<div class="ncm-item" data-idx="${idx}" data-codigo="${r.codigo}"
         data-ii="${r.ii>=0?r.ii:''}" data-ipi="${r.ipi>=0?r.ipi:''}"
@@ -5404,7 +5446,7 @@ async function ncmBuscar(i, raw, val){
         <div><span class="ncm-code">${codFmt}</span> ${badge}</div>
         <div class="ncm-alq">II: ${iiStr} · IPI: ${ipiStr}</div>
       </div>
-      <div class="ncm-desc">${r.descricao}</div>
+      <div class="ncm-desc">${esc(r.descricao)}</div>
     </div>`;
   }).join('');
 
@@ -5422,16 +5464,16 @@ function ncmSelecionar(i, idx){
   const codFmt = fmtNCM(r.codigo);
   if(inp) inp.value = codFmt;
 
+  const local=ncmAlq(codFmt);
+  delete itens[i].ii_p;delete itens[i].ipi_p;
   itens[i].ncm = codFmt;
 
   // Preencher alíquotas
   if(r.ii >= 0)  itens[i].ii_p  = r.ii;
   if(r.ipi >= 0) itens[i].ipi_p = r.ipi;
 
-  // PIS/COFINS: da API se disponível, senão padrão Lei 10.865/2004
-  itens[i].pis_p = (r.pis >= 0) ? r.pis : (itens[i].pis_p || 2.10);
-  itens[i].cof_p = (r.cof >= 0) ? r.cof : (itens[i].cof_p || 9.65);
-
+  itens[i].pis_p=local?.[2] ?? 2.10;
+  itens[i].cof_p=local?.[3] ?? 9.65;
   // Descrição no campo desc se estiver vazio
   if((!itens[i].desc || itens[i].desc === 'Item') && r.descricao && r.descricao !== '(base local)'){
     itens[i].desc = r.descricao.slice(0,80);
@@ -5470,37 +5512,22 @@ function ncmCloseDropdown(i){
   if(dd) dd.classList.remove('open');
 }
 
-function ncmOnChange(i, val){
-  itens[i].ncm = val;
-  const raw = val.replace(/[^0-9]/g,'');
-  if(raw.length === 8){
-    // NCM completo — buscar e preencher alíquotas
-    const alq = ncmAlq(raw);
-    if(alq){
-      itens[i].ii_p   = alq[0];
-      itens[i].ipi_p  = alq[1];
-      itens[i].pis_p  = alq[2] || 2.10;
-      itens[i].cof_p  = alq[3] || 9.65;
-      renderItens();
-    } else {
-      // Tentar via API se não achou na base local
-      ncmBuscarCodigo(raw).then(res=>{
-        if(res.length > 0){
-          const r = res[0];
-          if(r.ii >= 0)  itens[i].ii_p  = r.ii;
-          if(r.ipi >= 0) itens[i].ipi_p = r.ipi;
-          itens[i].pis_p = itens[i].pis_p || 2.10;
-          itens[i].cof_p = itens[i].cof_p || 9.65;
-          // Atualizar descrição
-          const ddEl = document.getElementById('ncm-dd-'+i);
-          if(res[0].descricao && res[0].descricao !== '(base local)' && !itens[i].desc){
-            itens[i].desc = res[0].descricao.slice(0,80);
-          }
-          renderItens();
-        }
-      });
-    }
-  }
+function ncmOnChange(i,val){
+  const item=itens[i],raw=val.replace(/\D/g,'');
+  if(!item || raw===String(item.ncm||'').replace(/\D/g,''))return;
+  item.ncm=val;
+  for(const key of ['ii_p','ipi_p','pis_p','cof_p'])delete item[key];
+  if(raw.length===8 && ncmAlq(raw))autoFillNcm(i);
+  else if(raw.length===8)ncmBuscarCodigo(raw).then(lista=>{
+    if(itens[i]!==item || item.ncm!==val)return;
+    const r=lista.find(v=>v.codigo===raw);
+    if(!r)return;
+    if(r.ii>=0)item.ii_p??=r.ii;
+    if(r.ipi>=0)item.ipi_p??=r.ipi;
+    if(!item.desc)item.desc=String(r.descricao||'').slice(0,80);
+    renderItens();
+  });
+  renderItens();
 }
 
 const CIDADES_POR_UF = {
@@ -7749,7 +7776,7 @@ function abrirRelatorioEmJanela(corpoId, titulo){
 
 function imprimirPaginaCorrente(){
   // Descobrir qual aba está visível
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -7776,7 +7803,7 @@ function imprimirPaginaCorrente(){
 
 function gerarPDFPaginaCorrente(){
   // Descobrir aba ativa
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -8256,15 +8283,105 @@ function renderPctTable(CIF, IMP, DESP, LANDED){
 }
 
 // ── Tabs ─────────────────────────────────────────
+// Cenário independente para uma carga homogênea. Valores em reais.
+const ufFiscal={AC:19,AL:20,AP:18,AM:20,BA:20.5,CE:20,DF:20,ES:17,GO:19,MA:23,MT:17,MS:17,MG:18,PA:19,PB:20,PR:19.5,PE:20.5,PI:22.5,RJ:20,RN:20,RS:17,RO:19.5,RR:20,SC:17,SP:18,SE:19,TO:20};
+function custoFiscal(b,x){
+  const t=transicao(x.ano,x.cbs,x.ibs);
+  const ii=b.II*(1-x.isencao/100);
+  const va=b.CIF+ii;
+  const ipi=t.antigo?(b.CIF+b.II>0?b.IPI*va/(b.CIF+b.II):0):va*x.ipi/100;
+  const seletivo=t.antigo?0:Math.max(va,x.minimo)*x.seletivo/100+x.especifico;
+  const defesa=x.dump+x.direitos;
+  const base=va+b.AFRMM+b.SIS+defesa+seletivo+x.cide;
+  const pis=t.antigo*b.PIS,cof=t.antigo*b.COF;
+  const cbs=base*t.cbs/100,ibs=base*t.ibs/100;
+  const fator=(x.icms+x.fcp)*t.local*(1-x.reducao/100)/100;
+  if(fator>=1) throw Error('Confira a soma de ICMS e FCP.');
+  const icms=(base+ipi+pis+cof+x.ajuste)*fator/(1-fator);
+  const tributos={IPI:ipi,ICMS:icms,PIS:pis,Cofins:cof,CBS:t.antigo?0:cbs,IBS:t.antigo?0:ibs};
+  const soma=Object.values(tributos).reduce((a,v)=>a+v,0);
+  const credito=Object.entries(tributos).reduce((a,[k,v])=>a+v*x[k]/100,0);
+  const bruto=base+b.DESP+soma;
+  const suspenso=(ii+ipi+pis+cof+tributos.CBS+tributos.IBS)*x.susp/100;
+  const liquido=bruto-credito;
+  return {ii,seletivo,defesa,base,cbs,ibs,tributos,credito,bruto,suspenso,caixa:bruto-suspenso,liquido};
+}
+const fiscalEl=id=>document.getElementById('fx-'+id);
+function montarFiscal(){
+  const campo=(id,nome,v=0,max=100)=>'<label>'+nome+'<input id="fx-'+id+'" type="number" min="0" max="'+max+'" step="any" required value="'+v+'"></label>';
+  const reais=(id,nome)=>campo(id,nome+' (R$)',0,1e12);
+  const uf=gs('uf-dest') in ufFiscal?gs('uf-dest'):'SP';
+  fiscalEl('form').innerHTML='<fieldset><legend>01 &nbsp; Destino e período</legend><div class="fx-grid"><label>Ano<select id="fx-ano">'+anosReforma.slice(1).map(y=>'<option>'+y+'</option>').join('')+'</select></label><label>UF do ICMS<select id="fx-uf">'+Object.keys(ufFiscal).sort().map(u=>'<option '+(uf===u?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+
+    campo('icms','ICMS interno (%)',ufFiscal[uf],99.99)+campo('fcp','FCP adicional (%)')+campo('reducao','Redução da base ICMS (%)')+reais('ajuste','Acréscimo só à base ICMS')+
+    '</div><p>Referências estaduais ilustrativas, sem FCP automático. Sem destino informado, o exemplo usa SP. Confirme a UF competente, a alíquota, o benefício e o fundo na legislação estadual. A redução simulada abrange também o adicional.</p></fieldset>'+
+    '<fieldset><legend>02 &nbsp; Defesa comercial e reforma</legend><div class="fx-grid">'+reais('dump','Antidumping')+reais('direitos','Compensatórios e salvaguardas')+reais('cide','Cide-Combustíveis')+
+    campo('seletivo','IS sobre valor (%)',0,1000)+reais('especifico','IS específico total')+reais('minimo','Base mínima de IS, se aplicável')+
+    campo('cbs','CBS de referência (%)',taxaRef('cbs',9.9))+campo('ibs','IBS pleno (%)',taxaRef('ibs',17.7))+campo('ipi','IPI residual (%)',taxaRef('ipi',0),500)+
+    '</div><p>Informe os direitos apurados por origem e produtor. IS a partir de 2027 sobre valor aduaneiro + II, observado o mínimo informado. Utilize valores específicos apenas quando previstos. As taxas futuras são hipóteses.</p></fieldset>'+
+    '<fieldset><legend>03 &nbsp; Regime e créditos</legend><div class="fx-grid"><label>Tratamento<select id="fx-regime"><option>Comum</option><option>Isenção de II</option><option>Suspensão temporária</option></select></label>'+
+    campo('isencao','Isenção de II (%)')+campo('susp','Suspensão federal (%)')+
+    ['IPI','ICMS','PIS','Cofins','CBS','IBS'].map(k=>campo(k,'Crédito de '+k+' (%)')).join('')+
+    '</div><p>Percentuais de crédito sobre o tributo devido, inicialmente zero. Exclua parcelas sem direito a crédito, inclusive FCP. A suspensão simula apenas o prazo de II, IPI, PIS, Cofins, CBS e IBS em conjunto. O custo final pressupõe pagamento posterior e aproveitamento dos créditos elegíveis.</p></fieldset>';
+  fiscalEl('form').oninput=e=>{
+    if(e.target===fiscalEl('uf')) fiscalEl('icms').value=ufFiscal[e.target.value];
+    atualizarFiscal();
+  };
+  fiscalEl('form').onsubmit=e=>e.preventDefault();
+}
+function atualizarFiscal(){
+  const out=fiscalEl('out'),form=fiscalEl('form');
+  const ano=fiscalEl('ano').value,reg=fiscalEl('regime').selectedIndex;
+  fiscalEl('isencao').disabled=reg!==1;
+  fiscalEl('susp').disabled=reg!==2;
+  for(const k of ['seletivo','especifico','minimo','ipi','cbs','ibs','CBS','IBS','PIS','Cofins']){
+    fiscalEl(k).disabled=['PIS','Cofins'].includes(k)?ano!=='2026':ano==='2026';
+  }
+  if(!selInco_||!(LC.CIF>0)){
+    out.innerHTML='<h3>Comece pela operação</h3><p>Escolha o Incoterm e informe o valor aduaneiro para comparar os custos.</p><button onclick="setTab(\'dados\')">Preencher operação →</button>';
+    return;
+  }
+  if(!form.checkValidity()){out.textContent='Preencha os campos ativos com valores dentro dos limites indicados.';return}
+  const x={ano};
+  for(const el of form.querySelectorAll('input')) x[el.id.slice(3)]=el.disabled?0:el.valueAsNumber;
+  let p;
+  try{p=custoFiscal(LC,x)}catch(e){out.textContent=e.message;return}
+  const linhas={'Valor aduaneiro':LC.CIF,'II após benefício':p.ii,'AFRMM e Siscomex':LC.AFRMM+LC.SIS,'Direitos comerciais':p.defesa,'Cide':x.cide,'Imposto Seletivo':p.seletivo,'Base CBS e IBS (subtotal)':p.base,...p.tributos,'Despesas':LC.DESP,'Total antes de créditos':p.bruto,'Suspensão temporária':p.suspenso,'Desembolso imediato':p.caixa,'Créditos estimados':p.credito,'Custo líquido':p.liquido};
+  const uf=fiscalEl('uf').value;
+  out.innerHTML='<small>'+uf+' &nbsp; / &nbsp; '+ano+' &nbsp; · &nbsp; CUSTO LÍQUIDO</small><strong>'+brl(p.liquido)+'</strong><div class="fx-bar"><div style="width:'+100*p.liquido/p.bruto+'%"></div></div>'+
+  Object.entries(linhas).map(([k,v])=>'<div class="fx-line"><span>'+k+'</span><b>'+brl(v)+'</b></div>').join('')+
+  (ano==='2026'?'<p>Com dispensa condicionada às obrigações acessórias. Valores de teste fora do total — CBS '+brl(p.cbs)+' e IBS '+brl(p.ibs)+'.</p>':'<p>Confira as taxas efetivas. IBS proporcional à redução do ICMS apenas na projeção de 2029 a 2032.</p>')+
+  '<button id="fx-csv">Baixar memória em CSV ↓</button>';
+  fiscalEl('csv').onclick=()=>{
+    const rows=[['UF',uf],['Ano',ano],['Regime',fiscalEl('regime').value],...Object.entries(x),...Object.entries(linhas).map(([k,v])=>[k,v.toFixed(2)]),['CBS nominal',p.cbs.toFixed(2)],['IBS nominal',p.ibs.toFixed(2)]];
+    const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(([k,v])=>k+';'+String(v).replace('.',',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download='cenario-'+uf+'-'+ano+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+}
+function abrirFiscal(){
+  const origem=gs('uf-dest');
+  if(!fiscalEl('ano')) montarFiscal();
+  else if(origem in ufFiscal && origem!==fiscalEl('form').dataset.origem){
+    fiscalEl('uf').value=origem;
+    fiscalEl('icms').value=ufFiscal[origem];
+  }
+  fiscalEl('form').dataset.origem=origem;
+  fiscalEl('ncm').textContent=itens.length?itens.map((it,i)=>{
+    const a=alqItem(it);
+    return (i+1)+' · '+(it.ncm||'Sem NCM')+' — '+(ncmAlq(it.ncm)?'referência local':'conferir manualmente')+' · II / IPI / PIS / Cofins (%) '+['ii_p','ipi_p','pis_p','cof_p'].map(k=>a[k]).join(' / ');
+  }).join('\n'):'Sem itens. Serão usados os impostos manuais da operação.';
+  atualizarFiscal();
+}
+
 function setTab(t){
-  ['dados','itens','desp','result','final','reforma','servicos','graficos'].forEach(x=>{
+  ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'].forEach(x=>{
     document.getElementById('tab-'+x).style.display = x===t?'':'none';
   });
   document.querySelectorAll('.tab-btn').forEach((el,i)=>{
-    el.classList.toggle('on', ['dados','itens','desp','result','final','reforma','servicos','graficos'][i]===t);
+    el.classList.toggle('on', ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'][i]===t);
   });
   if(t==='result'||t==='graficos'){ calc(); renderCharts(); }
   if(t==='final'){ calc(); renderCustoFinal(); }
+  if(t==='fiscal'){calc();abrirFiscal();}
   if(t==='reforma'){ calc(); renderReforma(); }
   if(t==='servicos'){ popularPaisesTratado(); renderServicos(); }
 }
@@ -9336,7 +9453,7 @@ function _garantirXLSX(callback){
 
 // Dispatcher — detecta aba ativa e exporta o Excel correspondente
 function gerarExcel(){
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
