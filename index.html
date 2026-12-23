@@ -346,8 +346,6 @@ body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-70
 .badge-pl{background:#EAF3DE;color:#3B6D11}
 .badge-fob{background:#FAEEDA;color:#854F0B}
 
-
-
 /* RESULTADO — tributos em grid 3 colunas */
 .trib-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:baseline;
   padding:.35rem 0;border-bottom:1px solid var(--gray-200)}
@@ -713,6 +711,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     <button class="tab-btn" onclick="setTab('desp')" role="tab"><i class="ti ti-receipt"></i> <span>Despesas</span></button>
     <button class="tab-btn" onclick="setTab('result')" role="tab"><i class="ti ti-calculator"></i> <span>Custo Detalhado</span></button>
     <button class="tab-btn" onclick="setTab('final')" role="tab"><i class="ti ti-file-invoice"></i> <span>Custo Final</span></button>
+    <button class="tab-btn" onclick="setTab('fiscal')" role="tab"><i class="ti ti-scale"></i><span>Simulação fiscal</span></button>
     <button class="tab-btn" onclick="setTab('reforma')" role="tab"><i class="ti ti-refresh-alert" style="color:var(--gold-lt)"></i> <span>Reforma Tributária</span></button>
     <button class="tab-btn" onclick="setTab('servicos')" role="tab"><i class="ti ti-world-cog" style="color:#7EC4F8"></i> <span>Serviços</span></button>
     <button class="tab-btn" onclick="setTab('graficos')" role="tab"><i class="ti ti-chart-pie"></i> <span>Gráficos</span></button>
@@ -2073,6 +2072,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
   <!-- ═══ TAB CARGA ═══ -->
   <div id="tab-itens" style="display:none">
+<div class="fx-note"><b>Conferência fiscal</b> · A busca de alíquotas exige os oito dígitos da NCM. A tabela local é indicativa. Sem cobertura, campos ausentes contam como zero. Confira II, IPI, PIS, Cofins e ICMS antes de usar os totais. <button type="button" onclick="setTab('fiscal')">Simular por UF e calcular créditos →</button></div>
 
     <!-- Card: Regimes Tributários -->
     <div class="card" style="margin-bottom:.75rem">
@@ -2478,6 +2478,54 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   </div>
 
   <!-- ═══ TAB REFORMA TRIBUTÁRIA ═══ -->
+<style>
+@media screen{
+.hero{background:linear-gradient(115deg,#0a253e,#145067)}
+.hero-text p{color:#d2e3ec}
+.site-header{background:#0a253e}
+.tab-btn:focus-visible{outline:3px solid #24ad97;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.hero-globe{animation:none}}
+}
+.tabs-bar{overflow-x:auto;box-shadow:0 3px 14px #102b4910}
+.tab-btn{min-height:42px;white-space:nowrap;padding-inline:10px}
+.tab-btn.on{background:#123851;box-shadow:inset 0 -3px #34cbb0}
+#tab-fiscal{font:14px/1.52 system-ui;color:#16354b;margin:20px auto}
+#tab-fiscal *{box-sizing:border-box}
+.fx-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:25px 28px;background:linear-gradient(115deg,#0a253e,#145067);color:white;border-radius:18px}
+.fx-intro h2{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:4px 0}
+#tab-fiscal small{letter-spacing:1.6px;color:#86ebd2;font-weight:700;font-size:11px}
+#tab-fiscal button{background:#85efd1;color:#092d3f;border:0;cursor:pointer;font:600 14px system-ui;padding:12px 17px;border-radius:10px;margin-top:14px}
+.fx-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:18px;align-items:start;margin-top:18px}
+#tab-fiscal fieldset,#tab-fiscal details,.fx-note{min-width:0;margin:0 0 16px;border:1px solid #dbe4eb;background:white;border-radius:15px;padding:20px;box-shadow:0 5px 16px #12385106}
+#tab-fiscal legend{float:left;width:100%;font-size:17px;font-weight:700;margin-bottom:16px}
+.fx-grid{display:grid;clear:both;grid-template-columns:repeat(auto-fit,minmax(153px,1fr));gap:14px}
+#tab-fiscal label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:12px;letter-spacing:0;text-transform:none;color:#39566a;font-weight:600}
+#tab-fiscal input,#tab-fiscal select{width:100%;min-width:0;font:15px system-ui;color:#11324c;background:#f7fafc;border:1px solid #cad8e0;padding:9px;border-radius:8px;height:42px}
+#tab-fiscal :disabled{opacity:.48}
+#tab-fiscal :focus-visible{outline:3px solid #24ad97}
+#tab-fiscal input:invalid{border-color:#b23e22}
+#tab-fiscal p{font-size:13px;line-height:1.55;margin:14px 0 0;color:#546b7d}
+#fx-out{background:#0d2c43;color:white;padding:22px;border-radius:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fx-out strong{display:block;font-size:clamp(23px,2.4vw,33px);margin:5px 0}
+#fx-out p{color:#c1d7e4}
+.fx-line{display:flex;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff19;font-size:13px}
+.fx-line b{text-align:right}
+.fx-line:nth-last-of-type(-n+3){color:#85efd1}
+.fx-bar{height:7px;background:#f4bd66;overflow:hidden;border-radius:7px;margin:10px 0 14px}
+.fx-bar div{background:#85efd1;height:100%}
+#fx-ncm{white-space:pre-line;overflow-wrap:anywhere}
+#tab-fiscal summary{cursor:pointer;font-weight:600}
+.fx-note{font-size:13px;margin:12px 0;color:#435b70}
+@media(max-width:810px){.fx-layout{grid-template-columns:minmax(0,1fr)}.fx-intro{padding:18px}.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tab-fiscal input{font-size:16px}}
+</style>
+<section id="tab-fiscal" style="display:none">
+<div class="fx-intro"><div><small>IMPORTCALC &nbsp; / &nbsp; BENS</small><h2>Simulação fiscal</h2>Compare o caixa de hoje com o custo após créditos.</div><button onclick="fiscalEl('form').innerHTML='';abrirFiscal()">Restaurar parâmetros</button></div>
+<div class="fx-layout"><div>
+<details open><summary>Dados da carga e premissas</summary><p id="fx-ncm"></p>
+<p>Simulação separada do orçamento original para bens com o mesmo tratamento fiscal. As regras incidem sobre toda a carga e substituem o ICMS de cada item. Para mercadorias com benefícios ou incidências diferentes, simule separadamente. Não repita encargos já lançados nas despesas.</p>
+<p>Confira as referências no <a href="https://portalunico.siscomex.gov.br/classif/" target="_blank" rel="noopener">Classif</a>, no <a href="https://www.confaz.fazenda.gov.br/legislacao" target="_blank" rel="noopener">Confaz</a> e na <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank" rel="noopener">LC 214, arts. 69, 348 e 434</a>.</p></details>
+<form id="fx-form"></form></div><aside id="fx-out" aria-live="polite"></aside></div>
+</section>
   <div id="tab-reforma" style="display:none">
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
@@ -2524,20 +2572,12 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         </div>
         <div>
           <label style="font-size:.65rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)">Fase</label>
-          <div style="font-size:.6rem;color:var(--gray-400);margin-bottom:3px">Período de transição</div>
-          <select id="ref-fase" onchange="aplicarFaseReforma()" style="width:100%;font-size:.75rem;padding:5px 6px;border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
-            <option value="atual">Sistema Atual (2025)</option>
-            <option value="2026">2026 — Teste (CBS 0,9%+IBS 0,1%)</option>
-            <option value="2027">2027 — IPI zerado</option>
-            <option value="2028">2028 — 25% do novo sistema</option>
-            <option value="2029">2029 — 50% do novo sistema</option>
-            <option value="2030">2030 — 75% do novo sistema</option>
-            <option value="2033">2033 — Pleno (CBS+IBS)</option>
-          </select>
+<label for="ref-fase">Ano em destaque</label><select id="ref-fase" onchange="renderReforma()" style="width:100%"><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option></select>
+
         </div>
       </div>
     </div>
-
+<p style="font-size:.8rem;line-height:1.6">Regime geral · 2026 pressupõe dispensa por cumprimento das obrigações acessórias. Sem dispensa, confira compensação ou ressarcimento. Projeções sem regimes especiais, IS, Cide-Combustíveis e defesa comercial. Confira NCM, destino e exceções de IPI da ZFM. <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank" rel="noopener">LC 214, arts. 69 e 343–348</a> · ADCT, arts. 125–129.</p>
     <div id="reforma-corpo">
       <div class="empty" style="padding:3rem;text-align:center">
         <i class="ti ti-refresh-alert" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>
@@ -2645,13 +2685,8 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         <div class="field" style="margin:0">
           <label>Cenário de Cálculo — Fase da Reforma Tributária</label>
           <select id="sv-fase" onchange="renderServicos()" style="width:100%;font-size:.78rem">
-            <option value="atual" selected>Sistema Atual (2025) — ISS · PIS · COFINS</option>
-            <option value="2026">2026 — Fase Teste (CBS 0,9% + IBS 0,1%)</option>
-            <option value="2027">2027 — Transição 25% (ISS/PIS/COFINS em 75%)</option>
-            <option value="2028">2028 — Transição 25%</option>
-            <option value="2029">2029 — Transição 50%</option>
-            <option value="2030">2030 — Transição 75%</option>
-            <option value="2033">2033 — Sistema Pleno (CBS + IBS)</option>
+<option value="atual" >2025 · Base</option><option value="2026" selected>2026</option><option value="2027" >2027</option><option value="2028" >2028</option><option value="2029" >2029</option><option value="2030" >2030</option><option value="2031" >2031</option><option value="2032" >2032</option><option value="2033" >2033</option>
+
           </select>
         </div>
         <div id="sv-fase-info" style="font-size:.68rem;padding:7px 12px;border-radius:var(--radius-sm);background:rgba(27,95,168,.08);color:var(--blue);max-width:280px;line-height:1.4"></div>
@@ -3653,20 +3688,10 @@ const NCM_DB = {
 };
 
 function ncmAlq(ncm){
-  const raw = (ncm||'').replace(/[^0-9]/g,'').slice(0,8);
-  if(raw.length < 8) return null;
+  const raw = String(ncm||'').replace(/[^0-9]/g,'');
+  if(raw.length !== 8) return null;
   // Busca exata
   if(NCM_DB[raw]) return NCM_DB[raw];
-  // Busca por subposição (6 dígitos)
-  const sub6 = raw.slice(0,6);
-  for(const k of Object.keys(NCM_DB)){
-    if(k.startsWith(sub6)) return NCM_DB[k];
-  }
-  // Busca por posição (4 dígitos)
-  const sub4 = raw.slice(0,4);
-  for(const k of Object.keys(NCM_DB)){
-    if(k.startsWith(sub4)) return NCM_DB[k];
-  }
   return null;
 }
 
@@ -4319,7 +4344,7 @@ function autoFillNcm(i){
     itens[i].ipi_p  = alq[1];
     itens[i].pis_p  = alq[2];
     itens[i].cof_p  = alq[3];
-    itens[i].icms_p = alq[4];
+
   }
 }
 
@@ -4334,7 +4359,7 @@ function alqItem(it){
     ipi_p : it.ipi_p  !== undefined ? Number(it.ipi_p)  : (alq ? alq[1] : 0),
     pis_p : it.pis_p  !== undefined ? Number(it.pis_p)  : (alq ? alq[2] : 0),
     cof_p : it.cof_p  !== undefined ? Number(it.cof_p)  : (alq ? alq[3] : 0),
-    icms_p: it.icms_p !== undefined ? Number(it.icms_p) : (alq ? alq[4] : 0),
+    icms_p: it.icms_p !== undefined ? Number(it.icms_p) : 0,
   };
 }
 
@@ -5334,7 +5359,7 @@ async function ncmBuscarCodigo(codigo){
     .slice(0,10)
     .map(([k,v])=>({
       codigo:k, descricao: NCM_DESC[k]||'(base local TEC)',
-      ii:v[0], ipi:v[1], pis:v[2]||2.10, cof:v[3]||9.65, fonte:'local'
+      ii:v[0], ipi:v[1], pis:v[2]??2.10, cof:v[3]??9.65, fonte:'local'
     }));
 
   ncmCache[key] = localResults;
@@ -5380,7 +5405,7 @@ async function ncmBuscar(i, raw, val){
   if(raw.length >= 4){
     const prefix = raw.slice(0,raw.length);
     const locais = Object.entries(NCM_DB)
-      .filter(([k])=>k.startsWith(prefix.slice(0,4)))
+      .filter(([k])=>k.startsWith(prefix))
       .slice(0,8)
       .map(([k,v])=>({
         codigo: k,
@@ -5400,6 +5425,8 @@ async function ncmBuscar(i, raw, val){
     }
   }
 
+  if(!dd.isConnected || document.getElementById('ncm-input-'+i)?.value.replace(/\D/g,'')!==raw)return;
+  resultados=resultados.filter(v=>/^\d{8}$/.test(v.codigo)&&v.codigo.startsWith(raw));
   if(!resultados.length){
     dd.innerHTML = '<div class="ncm-loading">Nenhum NCM encontrado</div>';
     return;
@@ -5409,8 +5436,8 @@ async function ncmBuscar(i, raw, val){
     const codFmt = fmtNCM(r.codigo);
     const iiStr  = r.ii >= 0  ? r.ii.toFixed(1)+'%' : '—';
     const ipiStr = r.ipi >= 0 ? r.ipi.toFixed(1)+'%' : '—';
-    const badge  = r.fonte==='api'
-      ? '<span class="ncm-badge ncm-badge-api">RF</span>'
+    const badge  = r.fonte!=='local'
+      ? '<span class="ncm-badge ncm-badge-api">Consulta</span>'
       : '<span class="ncm-badge ncm-badge-local">local</span>';
     return `<div class="ncm-item" data-idx="${idx}" data-codigo="${r.codigo}"
         data-ii="${r.ii>=0?r.ii:''}" data-ipi="${r.ipi>=0?r.ipi:''}"
@@ -5419,7 +5446,7 @@ async function ncmBuscar(i, raw, val){
         <div><span class="ncm-code">${codFmt}</span> ${badge}</div>
         <div class="ncm-alq">II: ${iiStr} · IPI: ${ipiStr}</div>
       </div>
-      <div class="ncm-desc">${r.descricao}</div>
+      <div class="ncm-desc">${esc(r.descricao)}</div>
     </div>`;
   }).join('');
 
@@ -5437,16 +5464,16 @@ function ncmSelecionar(i, idx){
   const codFmt = fmtNCM(r.codigo);
   if(inp) inp.value = codFmt;
 
+  const local=ncmAlq(codFmt);
+  delete itens[i].ii_p;delete itens[i].ipi_p;
   itens[i].ncm = codFmt;
 
   // Preencher alíquotas
   if(r.ii >= 0)  itens[i].ii_p  = r.ii;
   if(r.ipi >= 0) itens[i].ipi_p = r.ipi;
 
-  // PIS/COFINS: da API se disponível, senão padrão Lei 10.865/2004
-  itens[i].pis_p = (r.pis >= 0) ? r.pis : (itens[i].pis_p || 2.10);
-  itens[i].cof_p = (r.cof >= 0) ? r.cof : (itens[i].cof_p || 9.65);
-
+  itens[i].pis_p=local?.[2] ?? 2.10;
+  itens[i].cof_p=local?.[3] ?? 9.65;
   // Descrição no campo desc se estiver vazio
   if((!itens[i].desc || itens[i].desc === 'Item') && r.descricao && r.descricao !== '(base local)'){
     itens[i].desc = r.descricao.slice(0,80);
@@ -5485,37 +5512,22 @@ function ncmCloseDropdown(i){
   if(dd) dd.classList.remove('open');
 }
 
-function ncmOnChange(i, val){
-  itens[i].ncm = val;
-  const raw = val.replace(/[^0-9]/g,'');
-  if(raw.length === 8){
-    // NCM completo — buscar e preencher alíquotas
-    const alq = ncmAlq(raw);
-    if(alq){
-      itens[i].ii_p   = alq[0];
-      itens[i].ipi_p  = alq[1];
-      itens[i].pis_p  = alq[2] || 2.10;
-      itens[i].cof_p  = alq[3] || 9.65;
-      renderItens();
-    } else {
-      // Tentar via API se não achou na base local
-      ncmBuscarCodigo(raw).then(res=>{
-        if(res.length > 0){
-          const r = res[0];
-          if(r.ii >= 0)  itens[i].ii_p  = r.ii;
-          if(r.ipi >= 0) itens[i].ipi_p = r.ipi;
-          itens[i].pis_p = itens[i].pis_p || 2.10;
-          itens[i].cof_p = itens[i].cof_p || 9.65;
-          // Atualizar descrição
-          const ddEl = document.getElementById('ncm-dd-'+i);
-          if(res[0].descricao && res[0].descricao !== '(base local)' && !itens[i].desc){
-            itens[i].desc = res[0].descricao.slice(0,80);
-          }
-          renderItens();
-        }
-      });
-    }
-  }
+function ncmOnChange(i,val){
+  const item=itens[i],raw=val.replace(/\D/g,'');
+  if(!item || raw===String(item.ncm||'').replace(/\D/g,''))return;
+  item.ncm=val;
+  for(const key of ['ii_p','ipi_p','pis_p','cof_p'])delete item[key];
+  if(raw.length===8 && ncmAlq(raw))autoFillNcm(i);
+  else if(raw.length===8)ncmBuscarCodigo(raw).then(lista=>{
+    if(itens[i]!==item || item.ncm!==val)return;
+    const r=lista.find(v=>v.codigo===raw);
+    if(!r)return;
+    if(r.ii>=0)item.ii_p??=r.ii;
+    if(r.ipi>=0)item.ipi_p??=r.ipi;
+    if(!item.desc)item.desc=String(r.descricao||'').slice(0,80);
+    renderItens();
+  });
+  renderItens();
 }
 
 const CIDADES_POR_UF = {
@@ -5828,24 +5840,23 @@ function abrirManualCalculos(){
   <div class="sec-t"><span class="sec-n">11</span> Reforma Tributária — CBS e IBS</div>
   <div class="desc">Sistema novo (EC 132/2023 · LC 214/2025). CBS substitui PIS+COFINS; IBS substitui ICMS+ISS. <b>Diferença crucial:</b> CBS e IBS são calculados <b>"por fora"</b> — não integram a própria base (art. 12 LC 214/2025).</div>
   <div class="formula"><span style="color:#999">// Base de cálculo — LC 214/2025 arts. 12, 13, 69-71</span>
-<b>Base CBS/IBS</b> <span class="op">=</span> CIF <span class="op">+</span> II <span class="op">+</span> IPI <span class="op">+</span> AFRMM <span class="op">+</span> DUIMP
+<b>Base CBS/IBS simulada</b> = CIF + II + AFRMM + taxa Siscomex
 
 <span style="color:#999">// CBS e IBS por fora (sobre a base, sem auto-inclusão)</span>
 <b>CBS</b> <span class="op">=</span> Base <span class="op">×</span> (alíquota CBS ÷ 100)
 <b>IBS</b> <span class="op">=</span> Base <span class="op">×</span> (alíquota IBS ÷ 100)
 
 <b>Total (Reforma)</b> <span class="op">=</span> II <span class="op">+</span> IPI <span class="op">+</span> AFRMM <span class="op">+</span> DUIMP <span class="op">+</span> CBS <span class="op">+</span> IBS</div>
-  <div class="leg"><b>O que muda:</b><br>• PIS + COFINS → <b>CBS</b> (~9,9%)<br>• ICMS → <b>IBS</b> (~17,7%) — agora <b>por fora</b>, não mais "por dentro"<br>• IPI → zerado a partir de 2027 (exceto Zona Franca de Manaus)<br>• II e AFRMM → mantidos sem alteração<br>• Alíquota combinada de referência estimada: ~27,97%</div>
+  <div class="leg"><b>O que muda:</b><br>• PIS + COFINS → <b>CBS</b> (~9,9%)<br>• ICMS → <b>IBS</b> (~17,7%) — agora <b>por fora</b>, não mais "por dentro"<br>• IPI → zerado a partir de 2027 (exceto Zona Franca de Manaus)<br>• II e AFRMM → mantidos sem alteração<br>• Alíquota combinada de referência estimada: ~27,6%</div>
   <table>
     <tr><th>Fase</th><th>CBS</th><th>IBS</th><th>IPI</th></tr>
     <tr><td>2025 (atual)</td><td>—</td><td>—</td><td>cheio</td></tr>
     <tr><td>2026 (teste)</td><td>0,9%</td><td>0,1%</td><td>cheio</td></tr>
-    <tr><td>2027</td><td>25% da plena</td><td>25% da plena</td><td>zerado</td></tr>
-    <tr><td>2029</td><td>50%</td><td>50%</td><td>zerado</td></tr>
-    <tr><td>2030</td><td>75%</td><td>75%</td><td>zerado</td></tr>
-    <tr><td>2033 (pleno)</td><td>100% (~9,9%)</td><td>100% (~17,7%)</td><td>zerado</td></tr>
+<tr><td>2027–28</td><td>Referência menos 0,1 p.p.</td><td>0,1%</td><td>Zero, salvo exceções ZFM</td></tr>
+<tr><td>2029–33</td><td>Referência</td><td>Conforme destino e ano</td><td>Salvo exceções ZFM, zero</td></tr>
+
   </table>
-  <div class="ex"><div class="ex-t">Exemplo (fase plena 2033)</div>Base = CIF 242.190 + II 0 + IPI 0 + AFRMM 561,60 + DUIMP 154,23 = R$ 242.905,83<br>CBS = 242.905,83 × 9,9% = <b>R$ 24.047,68</b><br>IBS = 242.905,83 × 17,7% = <b>R$ 42.994,33</b></div>
+  <div class="ex"><div class="ex-t">Exemplo (fase plena 2033)</div>Base = CIF 242.190 + II 0 + AFRMM 561,60 + DUIMP 154,23 = R$ 242.905,83<br>CBS = 242.905,83 × 9,9% = <b>R$ 24.047,68</b><br>IBS = 242.905,83 × 17,7% = <b>R$ 42.994,33</b></div>
   <div class="note">Alíquotas de CBS e IBS ainda sujeitas à definição final em lei. Os valores são estimativas configuráveis no painel da aba Reforma Tributária.</div>
 </div>
 
@@ -5888,7 +5899,7 @@ function abrirManualCalculos(){
 
   <div class="leg" style="border-left-color:#C9922A"><b>Tratados de bitributação (IRRF).</b> O Brasil tem acordo com 42 países para evitar a dupla tributação. Conforme o tratado (Modelo OCDE), serviços técnicos sem transferência de tecnologia podem ter tributação exclusiva no país de residência, reduzindo o IRRF a 0% no Brasil. A redação de cada acordo varia — alguns preveem alíquota reduzida, não isenção total. EUA, Reino Unido e Alemanha não têm tratado vigente, mas há reciprocidade reconhecida pela RFB.</div>
 
-  <div class="leg" style="border-left-color:#8B4513"><b>Fases de transição.</b> O simulador calcula o serviço em qualquer fase de 2025 a 2033. Durante a transição (2027-2032), ISS/PIS/COFINS reduzem proporcionalmente enquanto CBS/IBS aumentam, até a substituição plena em 2033. IRRF, CIDE e IOF são mantidos em todas as fases.</div>
+<p>PIS e Cofins cessam em 2027. ISS diminui a partir de 2029 e se extingue em 2033.</p>
 </div>
 
 <div style="font-size:10px;color:#aaa;text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid #eee;line-height:1.8">
@@ -6393,7 +6404,7 @@ function abrirManual(){
     <thead><tr><th>Parâmetro</th><th>Padrão</th><th>Descrição</th></tr></thead>
     <tbody>
       <tr><td>CBS %</td><td>9,9%</td><td>Contribuição sobre Bens e Serviços — substitui PIS (2,10%) + COFINS (9,65%). Base: CIF</td></tr>
-      <tr><td>IBS %</td><td>17,7%</td><td>Imposto sobre Bens e Serviços — substitui ICMS. Calculado por fora sobre (CIF+II+IPI+encargos) — LC 214/2025 arts. 12-13</td></tr>
+      <tr><td>IBS %</td><td>17,7%</td><td>Imposto sobre Bens e Serviços — substitui ICMS. Calculado por fora sobre (CIF+II+encargos sem IPI) — LC 214/2025 arts. 12-13</td></tr>
       <tr><td>IPI %</td><td>0%</td><td>Zerado a partir de 2027, exceto produtos da Zona Franca de Manaus</td></tr>
       <tr><td>II %</td><td>Do item</td><td>Mantido inalterado pela Reforma (tributo federal externo ao escopo da EC 132)</td></tr>
       <tr><td>AFRMM</td><td>Mantido</td><td>Mantido inalterado — Lei 10.893/2004 não está no escopo da EC 132</td></tr>
@@ -6403,10 +6414,8 @@ function abrirManual(){
 
   <div class="example">
     <div class="example-title">📅 Fases de Transição</div>
-    <div class="example-row"><span>2026</span><span><strong>Fase Teste:</strong> CBS 0,9% + IBS 0,1% (Art. 124 ADCT)</span></div>
-    <div class="example-row"><span>2027</span><span><strong>IPI zerado</strong> (exceto ZFM) · CBS+IBS em 25%</span></div>
-    <div class="example-row"><span>2029</span><span>CBS+IBS em 50% · PIS/COFINS/ICMS em 50%</span></div>
-    <div class="example-row"><span>2030</span><span>CBS+IBS em 75% · PIS/COFINS/ICMS em 25%</span></div>
+<p>2026 · CBS 0,9% e IBS 0,1% com dispensa condicionada. Em 2027 cessam PIS e Cofins. Em 2027 e 2028, CBS reduzida em 0,1 ponto percentual e IBS de 0,1%. De 2029 a 2032 permanecem 90%, 80%, 70% e 60% das alíquotas de ICMS e ISS.</p>
+
     <div class="example-row"><span>2033</span><span><strong>Sistema pleno</strong> — PIS, COFINS, ICMS e ISS extintos</span></div>
   </div>
 
@@ -6544,51 +6553,61 @@ function calcularSeguroPct(){
 // IBS = Imposto sobre Bens e Serviços (substitui ICMS+ISS)
 // II e AFRMM: mantidos sem alteração
 // IPI: zerado em 2027 (exceto ZFM)
-// Cálculo IBS: por fora sobre base (CIF+II+IPI+encargos) — LC 214/2025 arts. 12-13, 69-71
+// Cálculo IBS: por fora sobre base (CIF+II+encargos sem IPI) — LC 214/2025 arts. 12-13, 69-71
 // Cálculo CBS: sobre o CIF (mesma base PIS/COFINS atual)
 // ══════════════════════════════════════════════════════════════════
 
 // Fases de transição (alíquotas do novo sistema como % das alíquotas plenas)
-const FASES_REFORMA = {
-  'atual': {cbs:0,     ibs:0,     ii:1,    ipi:1,   label:'Sistema Atual (2025)', desc:'PIS/COFINS/ICMS em vigor. CBS e IBS não existem ainda.'},
-  '2026':  {cbs:0.009, ibs:0.001, ii:1,    ipi:1,   label:'2026 — Fase Teste',    desc:'CBS 0,9% + IBS 0,1% coexistindo com PIS/COFINS/ICMS reduzidos. Art. 124 ADCT.'},
-  '2027':  {cbs:0.25,  ibs:0.25,  ii:1,    ipi:0,   label:'2027 — IPI Zerado',    desc:'IPI zerado (exceto ZFM). CBS e IBS em 25% das alíquotas plenas.'},
-  '2028':  {cbs:0.25,  ibs:0.25,  ii:1,    ipi:0,   label:'2028 — 25% Novo',      desc:'CBS e IBS em 25% das alíquotas plenas. PIS/COFINS/ICMS em 75%.'},
-  '2029':  {cbs:0.50,  ibs:0.50,  ii:1,    ipi:0,   label:'2029 — 50% Novo',      desc:'CBS e IBS em 50% das alíquotas plenas. PIS/COFINS/ICMS em 50%.'},
-  '2030':  {cbs:0.75,  ibs:0.75,  ii:1,    ipi:0,   label:'2030 — 75% Novo',      desc:'CBS e IBS em 75% das alíquotas plenas. PIS/COFINS/ICMS em 25%.'},
-  '2033':  {cbs:1,     ibs:1,     ii:1,    ipi:0,   label:'2033 — Pleno',         desc:'Sistema novo pleno. PIS, COFINS, ICMS e ISS extintos.'},
-};
-
-function aplicarFaseReforma(){
-  const fase = document.getElementById('ref-fase')?.value || '2033';
-  const f    = FASES_REFORMA[fase];
-  if(!f) return;
-
-  // Alíquotas plenas configuradas
-  const cbsPleno = parseFloat(document.getElementById('ref-cbs')?.value) || 9.9;
-  const ibsPleno = parseFloat(document.getElementById('ref-ibs')?.value) || 17.7;
-
-  if(fase === 'atual'){
-    // Modo atual: usar alíquotas do sistema atual
-    document.getElementById('ref-cbs').value = (2.10 + 9.65).toFixed(2); // PIS+COFINS
-    document.getElementById('ref-ibs').value = (17).toFixed(1);           // ICMS médio
-    document.getElementById('ref-ipi').value = '';
-  } else if(fase === '2026'){
-    document.getElementById('ref-cbs').value = (0.9).toFixed(1);
-    document.getElementById('ref-ibs').value = (0.1).toFixed(1);
-    document.getElementById('ref-ipi').value = '';
-  } else {
-    document.getElementById('ref-cbs').value = (cbsPleno * f.cbs).toFixed(2);
-    document.getElementById('ref-ibs').value = (ibsPleno * f.ibs).toFixed(2);
-    document.getElementById('ref-ipi').value = f.ipi === 0 ? '0' : '';
+// Projeção de referência. A fração de IBS após 2028 é uma hipótese.
+const anosReforma = ["atual","2026","2027","2028","2029","2030","2031","2032","2033"];
+const FASES_REFORMA = Object.fromEntries(anosReforma.map(ano => [ano, {
+  label: ano === 'atual' ? '2025 · Base' : ano,
+  desc: ano === '2026' ? 'CBS 0,9% e IBS 0,1% informativos. Total com dispensa condicionada ao cumprimento das obrigações acessórias.'
+    : ano === 'atual' ? 'Sistema anterior à transição.'
+    : 'Projeção com alíquotas configuradas. PIS e Cofins extintos. IBS de 2029 a 2032 estimado proporcionalmente à redução do ICMS e ISS.'
+}]));
+function taxaRef(id, padrao){
+  const valor = parseFloat(document.getElementById('ref-'+id)?.value);
+  return Number.isFinite(valor) ? Math.min(100, Math.max(0, valor)) : padrao;
+}
+function transicao(ano, cbs, ibs){
+  if(ano==='atual') return {antigo:1, local:1, cbs:0, ibs:0};
+  if(ano==='2026') return {antigo:1, local:1, cbs:0.9, ibs:0.1};
+  const local = ({2027:1,2028:1,2029:.9,2030:.8,2031:.7,2032:.6,2033:0})[ano];
+  return {antigo:0, local, cbs:ano<=2028 ? Math.max(0,cbs-.1) : cbs,
+    ibs:ano<=2028 ? .1 : ibs*(1-local)};
+}
+function projecaoBens(ano){
+  const t = transicao(ano,taxaRef('cbs',9.9),taxaRef('ibs',17.7));
+  const base = LC.CIF + LC.II + LC.AFRMM + LC.SIS;
+  const cbs = base*t.cbs/100, ibs = base*t.ibs/100;
+  const ipi = (LC.CIF+LC.II)*taxaRef('ipi',0)/100;
+  // Recalcula por dentro com a alíquota residual de cada item.
+  function residual(valor, aliquota){
+    const p = aliquota*t.local/100;
+    return p>0 && p<1 ? valor*(1+taxaRef('ipi',0)/100)*p/(1-p) : 0;
   }
-  renderReforma();
+  const icms = itens.length ? itens.reduce((s,it)=>{
+    const r=getRateioItem(it), a=alqItem(it);
+    const v=r.cif*(1+a.ii_p/100);
+    const extra=calcDUIMP_item(it)+(LC.AFRMM>0?r.frete*.08:0);
+    const p=a.icms_p*t.local/100;
+    return s+residual(v,a.icms_p)+(p>0&&p<1?extra*p/(1-p):0);
+  },0) : (base>0 ? residual((base+ipi)/(1+taxaRef('ipi',0)/100),100*LC.ICMS/(base+LC.IPI+LC.PIS+LC.COF+LC.ICMS)) : 0);
+  return {cbs,ibs,icms:t.antigo?LC.ICMS:icms,total:t.antigo?LC.LANDED:base+ipi+icms+cbs+ibs+LC.DESP};
+}
+function servicoAno(s, ano){
+  const t=transicao(ano,taxaRef('cbs',9.9),taxaRef('ibs',17.7));
+  const ISS_f=s.ISS*t.local, PIS_f=s.PIS*t.antigo, COF_f=s.COFINS*t.antigo;
+  const CBS_f=s.V*t.cbs/100, IBS_f=s.V*t.ibs/100;
+  const totalTribRef=s.IRRF+s.CIDE+s.IOF+ISS_f+PIS_f+COF_f+(t.antigo?0:CBS_f+IBS_f);
+  return {ISS_f,PIS_f,COF_f,CBS_f,IBS_f,totalTribRef,custoTotalRef:s.V+totalTribRef};
 }
 
 function calcImpostosReforma(cifBRL, freteBRL, ii_p, ipi_p_orig, isM, duimpItem){
-  const cbs_p  = parseFloat(document.getElementById('ref-cbs')?.value) || 9.9;
-  const ibs_p  = parseFloat(document.getElementById('ref-ibs')?.value) || 17.7;
-  const ipi_p  = parseFloat(document.getElementById('ref-ipi')?.value ?? ipi_p_orig) || 0;
+  const cbs_p  = taxaRef('cbs',9.9);
+  const ibs_p  = taxaRef('ibs',17.7);
+  const ipi_p = taxaRef('ipi',0);
   const ii_pef = ii_p || 0;
 
   // II: mantido (Art. 20 CTN)
@@ -6598,15 +6617,13 @@ function calcImpostosReforma(cifBRL, freteBRL, ii_p, ipi_p_orig, isM, duimpItem)
   const IPI = (cifBRL + II) * (ipi_p / 100);
 
   // AFRMM: mantido se marítimo (suspenso/isento se regime especial)
-  const AFRMM = (isM && (typeof afrmmRegime==='undefined'||afrmmRegime==='integral')) ? freteBRL * 0.08 : 0;
+  const AFRMM = !itens.length ? LC.AFRMM : (isM && (typeof afrmmRegime==='undefined'||afrmmRegime==='integral')) ? freteBRL * .08 : 0;
 
   // DUIMP: mantido
   const DUIMP = duimpItem || 0;
 
-  // ── Base de cálculo CBS/IBS na importação — LC 214/2025 arts. 12, 13, 69-71 ──
-  // Base = valor aduaneiro (CIF) + II + IPI + AFRMM + DUIMP + demais encargos
-  //        até a liberação do bem. CBS e IBS NÃO integram a própria base (Art. 12).
-  const BASE_REF = cifBRL + II + IPI + AFRMM + DUIMP;
+  // LC 214/2025, art. 69, § 2º. IPI excluído.
+  const BASE_REF = cifBRL + II + AFRMM + DUIMP;
 
   // CBS: por fora — Art. 12 LC 214/2025 (substitui PIS+COFINS)
   const CBS = BASE_REF * (cbs_p / 100);
@@ -6950,49 +6967,9 @@ function calcServicos(){
 function calcServicosReforma(){
   const s = calcServicos();
   const fase = document.getElementById('sv-fase')?.value || '2033';
-  const f = (typeof FASES_REFORMA!=='undefined' && FASES_REFORMA[fase]) ? FASES_REFORMA[fase] : {cbs:1, ibs:1};
+  const cbs_p=taxaRef('cbs',9.9)/100, ibs_p=taxaRef('ibs',17.7)/100;
+  return {...s, fase, ...servicoAno(s,fase), CBS:s.V*cbs_p, IBS:s.V*ibs_p, cbs_p, ibs_p};
 
-  const cbsPleno = (parseFloat(document.getElementById('ref-cbs')?.value)||9.9)/100;
-  const ibsPleno = (parseFloat(document.getElementById('ref-ibs')?.value)||17.7)/100;
-
-  // Fração do sistema NOVO nesta fase (0 = atual, 1 = pleno)
-  // Para serviços usamos a mesma proporção do IBS da fase
-  const fracNovo = (fase==='atual') ? 0 : (fase==='2026' ? null : f.ibs);
-
-  let ISS_f, PIS_f, COF_f, CBS_f, IBS_f;
-
-  if(fase==='atual'){
-    // Só sistema antigo
-    ISS_f = s.ISS; PIS_f = s.PIS; COF_f = s.COFINS;
-    CBS_f = 0; IBS_f = 0;
-  } else if(fase==='2026'){
-    // Fase teste: sistema antigo cheio + CBS/IBS de teste (0,9% / 0,1%)
-    ISS_f = s.ISS; PIS_f = s.PIS; COF_f = s.COFINS;
-    CBS_f = s.V * (f.cbs); // f.cbs = 0.009 (fração já é a alíquota)
-    IBS_f = s.V * (f.ibs); // f.ibs = 0.001
-  } else {
-    // Transição: antigo reduz por (1 - frac), novo entra por frac
-    const fr = f.ibs; // 0.25, 0.50, 0.75, 1
-    ISS_f = s.ISS * (1 - fr);
-    PIS_f = s.PIS * (1 - fr);
-    COF_f = s.COFINS * (1 - fr);
-    CBS_f = s.V * cbsPleno * fr;
-    IBS_f = s.V * ibsPleno * fr;
-  }
-
-  const IRRF = s.IRRF, CIDE = s.CIDE, IOF = s.IOF;
-  const totalTrib = ISS_f + PIS_f + COF_f + CBS_f + IBS_f + IRRF + CIDE + IOF;
-
-  // CBS/IBS plenos (para exibição na coluna "Reforma pura" do comparativo)
-  const CBS = s.V * cbsPleno;
-  const IBS = s.V * ibsPleno;
-
-  return {...s, fase,
-          ISS_f, PIS_f, COF_f, CBS_f, IBS_f,   // valores da fase
-          CBS, IBS,                            // CBS/IBS plenos
-          totalTribRef: totalTrib,
-          custoTotalRef: s.V + totalTrib,
-          cbs_p: cbsPleno, ibs_p: ibsPleno};
 }
 
 // Badge do regime de um imposto de serviço (vazio se integral)
@@ -7014,11 +6991,6 @@ function renderServicos(){
     return;
   }
   let r   = calcServicosReforma();
-  // Quando o cenário é "atual", o comparativo mostra a reforma PLENA (2033) para referência
-  if((document.getElementById('sv-fase')?.value||'atual')==='atual'){
-    const _bk = document.getElementById('sv-fase');
-    if(_bk){ const orig=_bk.value; _bk.value='2033'; r = calcServicosReforma(); _bk.value=orig; }
-  }
   // Atualizar info da fase
   const faseAtualSel = document.getElementById('sv-fase')?.value||'atual';
   const faseInfoEl = document.getElementById('sv-fase-info');
@@ -7031,7 +7003,7 @@ function renderServicos(){
   const cargaPct = s.V>0 ? (s.totalTrib/s.V*100) : 0;
   const _faseSel = document.getElementById('sv-fase')?.value || 'atual';
   const faseLabel = (typeof FASES_REFORMA!=='undefined' && FASES_REFORMA[_faseSel]) ? FASES_REFORMA[_faseSel].label : 'Reforma Tributária';
-  const faseCol = _faseSel==='atual' ? 'Reforma (pleno)' : faseLabel.replace(/\s*—.*/,'');
+  const faseCol = faseLabel;
   const diffRef  = r.custoTotalRef - s.custoTotal;
 
   corpo.innerHTML = `
@@ -7087,9 +7059,9 @@ function renderServicos(){
         <thead><tr><th>Tributo</th><th class="nr">Atual (R$)</th><th class="nr">${esc(faseCol)} (R$)</th><th class="nr">Observação</th></tr></thead>
         <tbody>
           <tr><td>IRRF</td><td class="nr">${brl(s.IRRF)}</td><td class="nr">${brl(r.IRRF)}</td><td class="nr"><span style="font-size:.65rem;background:#eafaf1;color:#1A7A4A;padding:1px 6px;border-radius:6px">MANTIDO</span></td></tr>
-          <tr><td>ISS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.ISS)}</td><td class="nr">${r.ISS_f>0?brl(r.ISS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → IBS':r.fase==='atual'?'LC 116/2003':'transição → IBS'}</td></tr>
-          <tr><td>PIS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.PIS)}</td><td class="nr">${r.PIS_f>0?brl(r.PIS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
-          <tr><td>COFINS${r.fase!=='atual'?' (reduzido)':''}</td><td class="nr">${brl(s.COFINS)}</td><td class="nr">${r.COF_f>0?brl(r.COF_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
+          <tr><td>ISS</td><td class="nr">${brl(s.ISS)}</td><td class="nr">${r.ISS_f>0?brl(r.ISS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → IBS':r.fase==='atual'?'LC 116/2003':'transição → IBS'}</td></tr>
+          <tr><td>PIS</td><td class="nr">${brl(s.PIS)}</td><td class="nr">${r.PIS_f>0?brl(r.PIS_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
+          <tr><td>COFINS</td><td class="nr">${brl(s.COFINS)}</td><td class="nr">${r.COF_f>0?brl(r.COF_f):'—'}</td><td class="nr" style="font-size:.65rem;color:var(--gray-400)">${r.fase==='2033'?'extinto → CBS':r.fase==='atual'?'Lei 10.865/2004':'transição → CBS'}</td></tr>
           <tr><td><strong>CBS</strong> (ex-PIS/COFINS)</td><td class="nr" style="color:var(--gray-400)">—</td><td class="nr" style="color:#C9922A;font-weight:600">${r.CBS_f>0?brl(r.CBS_f):'—'}</td><td class="nr"><span style="font-size:.65rem;background:#fef9e7;color:#9A6D00;padding:1px 6px;border-radius:6px">${r.fase==='atual'?'NÃO INCIDE':'NOVO'}</span></td></tr>
           <tr><td><strong>IBS</strong> (ex-ISS)</td><td class="nr" style="color:var(--gray-400)">—</td><td class="nr" style="color:#BA7517;font-weight:600">${r.IBS_f>0?brl(r.IBS_f):'—'}</td><td class="nr"><span style="font-size:.65rem;background:#fef9e7;color:#9A6D00;padding:1px 6px;border-radius:6px">${r.fase==='atual'?'NÃO INCIDE':'NOVO'}</span></td></tr>
           ${s.cideOn?`<tr><td>CIDE</td><td class="nr">${brl(s.CIDE)}</td><td class="nr">${brl(r.CIDE)}</td><td class="nr"><span style="font-size:.65rem;background:#eafaf1;color:#1A7A4A;padding:1px 6px;border-radius:6px">MANTIDO</span></td></tr>`:''}
@@ -7098,7 +7070,7 @@ function renderServicos(){
           <tr class="grand"><td>= CUSTO TOTAL</td><td class="nr">${brl(s.custoTotal)}</td><td class="nr">${brl(r.custoTotalRef)}</td><td class="nr" style="font-size:.7rem;color:${diffRef>=0?'var(--gold-lt)':'#7FFFD4'}">${diffRef>=0?'+':''}${brl(Math.abs(diffRef))}</td></tr>
         </tbody>
       </table>
-      <div style="font-size:.66rem;color:var(--gray-400);margin-top:.5rem">Cenário simulado: <strong>${esc(faseLabel)}</strong>. ${r.fase!=='atual'&&r.fase!=='2033'?'Durante a transição, ISS/PIS/COFINS reduzem proporcionalmente enquanto CBS/IBS aumentam.':''}</div>
+<p>${FASES_REFORMA[_faseSel].desc}</p>
     </div>
 
     <!-- Gráfico: Custo do serviço por fase de transição -->
@@ -7109,7 +7081,7 @@ function renderServicos(){
       </div>
       <div style="position:relative;height:250px"><canvas id="ch-servicos-fases"></canvas></div>
       <div style="font-size:.62rem;color:var(--gray-400);margin-top:.4rem;line-height:1.5">
-        Cada barra mostra o custo total do serviço conforme a alíquota de CBS/IBS vigente em cada fase. ISS, PIS e COFINS são substituídos progressivamente por CBS e IBS; IRRF, CIDE e IOF são mantidos.
+Projeção com dispensa em 2026. As alíquotas futuras são hipóteses. IBS estimado de 2029 a 2032 em 10%, 20%, 30% e 40% da taxa plena.
       </div>
     </div>
 
@@ -7134,37 +7106,12 @@ function renderChartsServicos(){
 
   destroyChart('servicos-fases');
 
-  const CBS_PLENO = parseFloat(document.getElementById('ref-cbs')?.value)||9.9;
-  const IBS_PLENO = parseFloat(document.getElementById('ref-ibs')?.value)||17.7;
+  const fases=anosReforma.map(ano=>({lbl:[ano==='atual'?'2025':ano],atual:ano==='atual'}));
+  const valores=anosReforma.map(ano=>servicoAno(s,ano).custoTotalRef);
 
-  // Tributos mantidos em todas as fases (IRRF, CIDE, IOF)
-  const mantidos = s.IRRF + s.CIDE + s.IOF;
-  // Sistema atual: ISS+PIS+COFINS
-  const atualISSPC = s.ISS + s.PIS + s.COFINS;
-
-  // Custo do serviço por fase
-  // CBS/IBS por fora sobre o valor do serviço (V)
-  function custoServicoFase(cbsP, ibsP, atual){
-    if(atual) return s.V + s.totalTrib;
-    const CBS = s.V * (cbsP/100);
-    const IBS = s.V * (ibsP/100);
-    return s.V + mantidos + CBS + IBS;
-  }
-
-  const fases = [
-    {lbl:['Atual','2025'], atual:true},
-    {lbl:['2026','Teste'], cbs:0.9, ibs:0.1},
-    {lbl:['2027','25%'],   cbs:CBS_PLENO*0.25, ibs:IBS_PLENO*0.25},
-    {lbl:['2028','25%'],   cbs:CBS_PLENO*0.25, ibs:IBS_PLENO*0.25},
-    {lbl:['2029','50%'],   cbs:CBS_PLENO*0.50, ibs:IBS_PLENO*0.50},
-    {lbl:['2030','75%'],   cbs:CBS_PLENO*0.75, ibs:IBS_PLENO*0.75},
-    {lbl:['2033','Pleno'], cbs:CBS_PLENO,      ibs:IBS_PLENO},
-  ];
-
-  const valores = fases.map(f=> f.atual ? custoServicoFase(0,0,true) : custoServicoFase(f.cbs,f.ibs,false));
   const baseAtual = valores[0];
   const cores = fases.map((f,i)=> f.atual ? '#C96A1A'
-    : `rgba(${Math.round(27+(201-27)*(i/6))},${Math.round(95+(146-95)*(i/6))},${Math.round(168-(168-42)*(i/6))},0.8)`);
+    : `rgba(${Math.round(27+(201-27)*(i/8))},${Math.round(95+(146-95)*(i/8))},${Math.round(168-(168-42)*(i/8))},0.8)`);
 
   charts['servicos-fases'] = new Chart(el,{
     type:'bar',
@@ -7327,7 +7274,7 @@ pagamento. Cada um tem sua própria "régua" (base de cálculo) e pode ter regra
   <tr><th style="width:20%">Fase</th><th>O que acontece</th></tr>
   <tr><td><b>2025</b></td><td>Só o sistema atual (ISS, PIS, COFINS)</td></tr>
   <tr><td><b>2026</b></td><td>Sistema atual + um "test drive" de CBS (0,9%) e IBS (0,1%)</td></tr>
-  <tr><td><b>2027–2032</b></td><td>Transição: ISS/PIS/COFINS diminuem e CBS/IBS aumentam aos poucos</td></tr>
+<tr><td>2027–2032</td><td>PIS e Cofins extintos em 2027. ISS reduzido gradualmente a partir de 2029.</td></tr>
   <tr><td><b>2033</b></td><td>Só o sistema novo (CBS + IBS). ISS, PIS e COFINS extintos</td></tr>
 </table>
 <div class="box blue"><span class="box-t">★ O resumo que importa</span>Os impostos de hoje (PIS/COFINS) usam base "por dentro" — mais pesada. Os novos (CBS/IBS) são "por fora" — mais simples. No simulador você escolhe a fase (2025 a 2033) e vê o custo do serviço em cada ano, com um gráfico comparando tudo.</div>
@@ -7456,9 +7403,9 @@ function renderReforma(){
   const diffSinal = diffTotal >= 0 ? '+' : '';
   const diffCor   = Math.abs(diffTotal) < 1 ? '#1A7A4A' : diffTotal > 0 ? '#C96A1A' : '#1A7A4A';
 
-  const cbs_p = parseFloat(document.getElementById('ref-cbs')?.value)||9.9;
-  const ibs_p = parseFloat(document.getElementById('ref-ibs')?.value)||17.7;
-  const ipi_p = parseFloat(document.getElementById('ref-ipi')?.value)||0;
+  const cbs_p = taxaRef('cbs',9.9);
+  const ibs_p = taxaRef('ibs',17.7);
+  const ipi_p = taxaRef('ipi',0);
 
   // Destruir gráficos anteriores antes de redefinir o innerHTML
   destroyChart('reforma-comp');
@@ -7476,14 +7423,17 @@ function renderReforma(){
       <div class="rel-ref">
         <div>Ref: ${esc(ref)}</div>
         <strong>${dt}</strong>
-        <div style="margin-top:4px;font-size:.68rem;background:rgba(201,146,42,.1);color:var(--gold);padding:2px 8px;border-radius:8px;display:inline-block">${faseInfo.label}</div>
+        <div style="margin-top:4px;font-size:.68rem;background:rgba(201,146,42,.1);color:var(--gold);padding:2px 8px;border-radius:8px;display:inline-block">2033 · Comparativo pleno</div>
       </div>
     </div>
 
     <!-- Aviso fase -->
     <div style="background:rgba(201,146,42,.07);border:1px solid rgba(201,146,42,.25);border-radius:var(--radius-md);padding:.65rem 1rem;margin-bottom:1.25rem;font-size:.75rem;color:var(--gray-700);line-height:1.6">
       <i class="ti ti-info-circle" style="color:var(--gold);margin-right:5px"></i>
-      <strong>${faseInfo.label}:</strong> ${faseInfo.desc}
+      <strong>${faseInfo.label}:</strong> ${faseInfo.desc}<div style="overflow:auto"><table class="rel-table"><caption>Projeção anual em R$ · 2026 com CBS e IBS informativos</caption><thead><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>ICMS</th><th>Custo total</th></tr></thead><tbody>${anosReforma.slice(1).map(ano=>{
+ const p=projecaoBens(ano);
+ return '<tr class="'+(ano===fase?'grand':'')+'"><td>'+ano+'</td>'+[p.cbs,p.ibs,p.icms,p.total].map(v=>'<td class="nr">'+brl(v)+'</td>').join('')+'</tr>';
+}).join('')}</tbody></table></div><b>Comparativo detalhado e exportações abaixo · cenário pleno de 2033</b>
     </div>
 
     <!-- KPIs comparativos -->
@@ -7724,7 +7674,7 @@ function renderReforma(){
       </div>
       <div style="position:relative;height:260px"><canvas id="ch-reforma-fases"></canvas></div>
       <div style="font-size:.62rem;color:var(--gray-400);margin-top:.4rem;line-height:1.5">
-        Cada barra mostra o custo total estimado conforme a alíquota de CBS/IBS vigente em cada fase. Tributos calculados por fora sobre (CIF + II + IPI + encargos), conforme LC 214/2025 arts. 12-13.
+Projeção com dispensa em 2026. As alíquotas futuras são hipóteses. IBS estimado de 2029 a 2032 em 10%, 20%, 30% e 40% da taxa plena.
       </div>
     </div>
 
@@ -7747,7 +7697,7 @@ function renderReforma(){
 
     <div class="rel-footer">
       <strong>ImportCalc Brasil</strong> — Simulação de Reforma Tributária · EC 132/2023 · ${dt} · Ref: ${esc(ref)}<br>
-      Fase simulada: ${faseInfo.label} · CBS alíquota: ${cbs_p}% · IBS alíquota: ${ibs_p}% · IPI: ${ipi_p}%<br>
+      Fase simulada: 2033 · CBS alíquota: ${cbs_p}% · IBS alíquota: ${ibs_p}% · IPI: ${ipi_p}%<br>
       Alíquotas CBS e IBS sujeitas à regulamentação em lei complementar. Valores estimativos.
     </div>
   </div>`;
@@ -7826,7 +7776,7 @@ function abrirRelatorioEmJanela(corpoId, titulo){
 
 function imprimirPaginaCorrente(){
   // Descobrir qual aba está visível
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -7853,7 +7803,7 @@ function imprimirPaginaCorrente(){
 
 function gerarPDFPaginaCorrente(){
   // Descobrir aba ativa
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -8333,15 +8283,105 @@ function renderPctTable(CIF, IMP, DESP, LANDED){
 }
 
 // ── Tabs ─────────────────────────────────────────
+// Cenário independente para uma carga homogênea. Valores em reais.
+const ufFiscal={AC:19,AL:20,AP:18,AM:20,BA:20.5,CE:20,DF:20,ES:17,GO:19,MA:23,MT:17,MS:17,MG:18,PA:19,PB:20,PR:19.5,PE:20.5,PI:22.5,RJ:20,RN:20,RS:17,RO:19.5,RR:20,SC:17,SP:18,SE:19,TO:20};
+function custoFiscal(b,x){
+  const t=transicao(x.ano,x.cbs,x.ibs);
+  const ii=b.II*(1-x.isencao/100);
+  const va=b.CIF+ii;
+  const ipi=t.antigo?(b.CIF+b.II>0?b.IPI*va/(b.CIF+b.II):0):va*x.ipi/100;
+  const seletivo=t.antigo?0:Math.max(va,x.minimo)*x.seletivo/100+x.especifico;
+  const defesa=x.dump+x.direitos;
+  const base=va+b.AFRMM+b.SIS+defesa+seletivo+x.cide;
+  const pis=t.antigo*b.PIS,cof=t.antigo*b.COF;
+  const cbs=base*t.cbs/100,ibs=base*t.ibs/100;
+  const fator=(x.icms+x.fcp)*t.local*(1-x.reducao/100)/100;
+  if(fator>=1) throw Error('Confira a soma de ICMS e FCP.');
+  const icms=(base+ipi+pis+cof+x.ajuste)*fator/(1-fator);
+  const tributos={IPI:ipi,ICMS:icms,PIS:pis,Cofins:cof,CBS:t.antigo?0:cbs,IBS:t.antigo?0:ibs};
+  const soma=Object.values(tributos).reduce((a,v)=>a+v,0);
+  const credito=Object.entries(tributos).reduce((a,[k,v])=>a+v*x[k]/100,0);
+  const bruto=base+b.DESP+soma;
+  const suspenso=(ii+ipi+pis+cof+tributos.CBS+tributos.IBS)*x.susp/100;
+  const liquido=bruto-credito;
+  return {ii,seletivo,defesa,base,cbs,ibs,tributos,credito,bruto,suspenso,caixa:bruto-suspenso,liquido};
+}
+const fiscalEl=id=>document.getElementById('fx-'+id);
+function montarFiscal(){
+  const campo=(id,nome,v=0,max=100)=>'<label>'+nome+'<input id="fx-'+id+'" type="number" min="0" max="'+max+'" step="any" required value="'+v+'"></label>';
+  const reais=(id,nome)=>campo(id,nome+' (R$)',0,1e12);
+  const uf=gs('uf-dest') in ufFiscal?gs('uf-dest'):'SP';
+  fiscalEl('form').innerHTML='<fieldset><legend>01 &nbsp; Destino e período</legend><div class="fx-grid"><label>Ano<select id="fx-ano">'+anosReforma.slice(1).map(y=>'<option>'+y+'</option>').join('')+'</select></label><label>UF do ICMS<select id="fx-uf">'+Object.keys(ufFiscal).sort().map(u=>'<option '+(uf===u?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+
+    campo('icms','ICMS interno (%)',ufFiscal[uf],99.99)+campo('fcp','FCP adicional (%)')+campo('reducao','Redução da base ICMS (%)')+reais('ajuste','Acréscimo só à base ICMS')+
+    '</div><p>Referências estaduais ilustrativas, sem FCP automático. Sem destino informado, o exemplo usa SP. Confirme a UF competente, a alíquota, o benefício e o fundo na legislação estadual. A redução simulada abrange também o adicional.</p></fieldset>'+
+    '<fieldset><legend>02 &nbsp; Defesa comercial e reforma</legend><div class="fx-grid">'+reais('dump','Antidumping')+reais('direitos','Compensatórios e salvaguardas')+reais('cide','Cide-Combustíveis')+
+    campo('seletivo','IS sobre valor (%)',0,1000)+reais('especifico','IS específico total')+reais('minimo','Base mínima de IS, se aplicável')+
+    campo('cbs','CBS de referência (%)',taxaRef('cbs',9.9))+campo('ibs','IBS pleno (%)',taxaRef('ibs',17.7))+campo('ipi','IPI residual (%)',taxaRef('ipi',0),500)+
+    '</div><p>Informe os direitos apurados por origem e produtor. IS a partir de 2027 sobre valor aduaneiro + II, observado o mínimo informado. Utilize valores específicos apenas quando previstos. As taxas futuras são hipóteses.</p></fieldset>'+
+    '<fieldset><legend>03 &nbsp; Regime e créditos</legend><div class="fx-grid"><label>Tratamento<select id="fx-regime"><option>Comum</option><option>Isenção de II</option><option>Suspensão temporária</option></select></label>'+
+    campo('isencao','Isenção de II (%)')+campo('susp','Suspensão federal (%)')+
+    ['IPI','ICMS','PIS','Cofins','CBS','IBS'].map(k=>campo(k,'Crédito de '+k+' (%)')).join('')+
+    '</div><p>Percentuais de crédito sobre o tributo devido, inicialmente zero. Exclua parcelas sem direito a crédito, inclusive FCP. A suspensão simula apenas o prazo de II, IPI, PIS, Cofins, CBS e IBS em conjunto. O custo final pressupõe pagamento posterior e aproveitamento dos créditos elegíveis.</p></fieldset>';
+  fiscalEl('form').oninput=e=>{
+    if(e.target===fiscalEl('uf')) fiscalEl('icms').value=ufFiscal[e.target.value];
+    atualizarFiscal();
+  };
+  fiscalEl('form').onsubmit=e=>e.preventDefault();
+}
+function atualizarFiscal(){
+  const out=fiscalEl('out'),form=fiscalEl('form');
+  const ano=fiscalEl('ano').value,reg=fiscalEl('regime').selectedIndex;
+  fiscalEl('isencao').disabled=reg!==1;
+  fiscalEl('susp').disabled=reg!==2;
+  for(const k of ['seletivo','especifico','minimo','ipi','cbs','ibs','CBS','IBS','PIS','Cofins']){
+    fiscalEl(k).disabled=['PIS','Cofins'].includes(k)?ano!=='2026':ano==='2026';
+  }
+  if(!selInco_||!(LC.CIF>0)){
+    out.innerHTML='<h3>Comece pela operação</h3><p>Escolha o Incoterm e informe o valor aduaneiro para comparar os custos.</p><button onclick="setTab(\'dados\')">Preencher operação →</button>';
+    return;
+  }
+  if(!form.checkValidity()){out.textContent='Preencha os campos ativos com valores dentro dos limites indicados.';return}
+  const x={ano};
+  for(const el of form.querySelectorAll('input')) x[el.id.slice(3)]=el.disabled?0:el.valueAsNumber;
+  let p;
+  try{p=custoFiscal(LC,x)}catch(e){out.textContent=e.message;return}
+  const linhas={'Valor aduaneiro':LC.CIF,'II após benefício':p.ii,'AFRMM e Siscomex':LC.AFRMM+LC.SIS,'Direitos comerciais':p.defesa,'Cide':x.cide,'Imposto Seletivo':p.seletivo,'Base CBS e IBS (subtotal)':p.base,...p.tributos,'Despesas':LC.DESP,'Total antes de créditos':p.bruto,'Suspensão temporária':p.suspenso,'Desembolso imediato':p.caixa,'Créditos estimados':p.credito,'Custo líquido':p.liquido};
+  const uf=fiscalEl('uf').value;
+  out.innerHTML='<small>'+uf+' &nbsp; / &nbsp; '+ano+' &nbsp; · &nbsp; CUSTO LÍQUIDO</small><strong>'+brl(p.liquido)+'</strong><div class="fx-bar"><div style="width:'+100*p.liquido/p.bruto+'%"></div></div>'+
+  Object.entries(linhas).map(([k,v])=>'<div class="fx-line"><span>'+k+'</span><b>'+brl(v)+'</b></div>').join('')+
+  (ano==='2026'?'<p>Com dispensa condicionada às obrigações acessórias. Valores de teste fora do total — CBS '+brl(p.cbs)+' e IBS '+brl(p.ibs)+'.</p>':'<p>Confira as taxas efetivas. IBS proporcional à redução do ICMS apenas na projeção de 2029 a 2032.</p>')+
+  '<button id="fx-csv">Baixar memória em CSV ↓</button>';
+  fiscalEl('csv').onclick=()=>{
+    const rows=[['UF',uf],['Ano',ano],['Regime',fiscalEl('regime').value],...Object.entries(x),...Object.entries(linhas).map(([k,v])=>[k,v.toFixed(2)]),['CBS nominal',p.cbs.toFixed(2)],['IBS nominal',p.ibs.toFixed(2)]];
+    const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(([k,v])=>k+';'+String(v).replace('.',',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download='cenario-'+uf+'-'+ano+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+}
+function abrirFiscal(){
+  const origem=gs('uf-dest');
+  if(!fiscalEl('ano')) montarFiscal();
+  else if(origem in ufFiscal && origem!==fiscalEl('form').dataset.origem){
+    fiscalEl('uf').value=origem;
+    fiscalEl('icms').value=ufFiscal[origem];
+  }
+  fiscalEl('form').dataset.origem=origem;
+  fiscalEl('ncm').textContent=itens.length?itens.map((it,i)=>{
+    const a=alqItem(it);
+    return (i+1)+' · '+(it.ncm||'Sem NCM')+' — '+(ncmAlq(it.ncm)?'referência local':'conferir manualmente')+' · II / IPI / PIS / Cofins (%) '+['ii_p','ipi_p','pis_p','cof_p'].map(k=>a[k]).join(' / ');
+  }).join('\n'):'Sem itens. Serão usados os impostos manuais da operação.';
+  atualizarFiscal();
+}
+
 function setTab(t){
-  ['dados','itens','desp','result','final','reforma','servicos','graficos'].forEach(x=>{
+  ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'].forEach(x=>{
     document.getElementById('tab-'+x).style.display = x===t?'':'none';
   });
   document.querySelectorAll('.tab-btn').forEach((el,i)=>{
-    el.classList.toggle('on', ['dados','itens','desp','result','final','reforma','servicos','graficos'][i]===t);
+    el.classList.toggle('on', ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'][i]===t);
   });
   if(t==='result'||t==='graficos'){ calc(); renderCharts(); }
   if(t==='final'){ calc(); renderCustoFinal(); }
+  if(t==='fiscal'){calc();abrirFiscal();}
   if(t==='reforma'){ calc(); renderReforma(); }
   if(t==='servicos'){ popularPaisesTratado(); renderServicos(); }
 }
@@ -8665,9 +8705,6 @@ function renderCharts(){
   }
 }
 
-
-
-
 // ══════════════════════════════════════════════════════════════════
 // GRÁFICOS COMPARATIVOS — Reforma Tributária EC 132/2023
 // ══════════════════════════════════════════════════════════════════
@@ -8675,9 +8712,9 @@ function renderChartsReforma(){
   if(typeof Chart === 'undefined' || !LC.LANDED) return;
 
   // Calcular tributos da reforma com parâmetros atuais
-  const cbs_p  = parseFloat(document.getElementById('ref-cbs')?.value) || 9.9;
-  const ibs_p  = parseFloat(document.getElementById('ref-ibs')?.value) || 17.7;
-  const ipi_p  = parseFloat(document.getElementById('ref-ipi')?.value) || 0;
+  const cbs_p  = taxaRef('cbs',9.9);
+  const ibs_p  = taxaRef('ibs',17.7);
+  const ipi_p  = taxaRef('ipi',0);
   const isM    = LC.isM;
 
   // Calcular totais reforma
@@ -8780,62 +8817,13 @@ function renderChartsReforma(){
 
   // ── Gráfico 3: Custo total por fase de transição ──
   destroyChart('reforma-fases');
-  const cbsPleno = parseFloat(document.getElementById('ref-cbs')?.value)||9.9;
-  const ibsPleno = parseFloat(document.getElementById('ref-ibs')?.value)||17.7;
-  // Para o gráfico de fases usamos as alíquotas plenas de referência configuradas
-  // (na fase 'atual' o valor de ref-cbs pode ter sido alterado, então fixamos a referência plena padrão)
-  const CBS_PLENO_REF = 9.9, IBS_PLENO_REF = 17.7;
-
-  // Calcula custo total para uma combinação de alíquotas CBS/IBS/IPI
-  function custoFase(cbsP, ibsP, ipiP, usarSistemaAtual){
-    if(usarSistemaAtual){
-      // Sistema atual: usa os tributos já calculados em LC
-      return LC.LANDED;
-    }
-    let tot=0;
-    const calcUm=(cif,frete,ii_p,ipi_orig,isMm,dui)=>{
-      const II=cif*((ii_p||0)/100);
-      const IPI=(cif+II)*((ipiP)/100);
-      const AFRMM=(isMm&&(typeof afrmmRegime==='undefined'||afrmmRegime==='integral'))?frete*0.08:0;
-      const DUIMP=dui||0;
-      const BASE=cif+II+IPI+AFRMM+DUIMP;
-      const CBS=BASE*(cbsP/100);
-      const IBS=BASE*(ibsP/100);
-      return II+IPI+AFRMM+DUIMP+CBS+IBS;
-    };
-    if(itens.length>0){
-      itens.forEach(it=>{
-        const r=getRateioItem(it),a=alqItem(it),dui=calcDUIMP_item(it);
-        tot+=calcUm(r.cif,r.frete,a.ii_p,a.ipi_p,isM,dui);
-      });
-    } else {
-      const ii_pef=LC.CIF>0?(LC.II/LC.CIF)*100:0;
-      tot=calcUm(LC.CIF,LC.fr_brl||0,ii_pef,0,isM,LC.SIS||0);
-    }
-    return LC.CIF + tot + LC.DESP;
-  }
-
-  // Fases: alíquota como fração da plena (conforme transição EC 132/2023 / LC 214/2025)
-  const fasesGrafico = [
-    {lbl:'Atual\n(2025)',  atual:true},
-    {lbl:'2026\nTeste',    cbs:0.9,  ibs:0.1,  ipi:null},
-    {lbl:'2027\nIPI zero', cbs:CBS_PLENO_REF*0.25, ibs:IBS_PLENO_REF*0.25, ipi:0},
-    {lbl:'2028\n25%',      cbs:CBS_PLENO_REF*0.25, ibs:IBS_PLENO_REF*0.25, ipi:0},
-    {lbl:'2029\n50%',      cbs:CBS_PLENO_REF*0.50, ibs:IBS_PLENO_REF*0.50, ipi:0},
-    {lbl:'2030\n75%',      cbs:CBS_PLENO_REF*0.75, ibs:IBS_PLENO_REF*0.75, ipi:0},
-    {lbl:'2033\nPleno',    cbs:CBS_PLENO_REF,      ibs:IBS_PLENO_REF,      ipi:0},
-  ];
-
-  const fasesLabels = fasesGrafico.map(f=>f.lbl.split('\n'));
-  const fasesValores = fasesGrafico.map(f=>{
-    if(f.atual) return LC.LANDED;
-    const ipiUse = f.ipi===null ? (parseFloat(document.getElementById('ref-ipi')?.value)||0) : f.ipi;
-    return custoFase(f.cbs, f.ibs, ipiUse, false);
-  });
+  const fasesGrafico=anosReforma.map(ano=>({atual:ano==='atual'}));
+  const fasesLabels=anosReforma.map(ano=>ano==='atual'?'2025':ano);
+  const fasesValores=anosReforma.map(ano=>projecaoBens(ano).total);
 
   // Cores: atual em laranja, fases em gradiente azul→dourado
   const fasesCores = fasesGrafico.map((f,i)=> f.atual ? '#C96A1A'
-    : `rgba(${Math.round(27+(201-27)*(i/6))},${Math.round(95+(146-95)*(i/6))},${Math.round(168-(168-42)*(i/6))},0.8)`);
+    : `rgba(${Math.round(27+(201-27)*(i/8))},${Math.round(95+(146-95)*(i/8))},${Math.round(168-(168-42)*(i/8))},0.8)`);
 
   charts['reforma-fases'] = new Chart(document.getElementById('ch-reforma-fases'),{
     type:'bar',
@@ -9465,7 +9453,7 @@ function _garantirXLSX(callback){
 
 // Dispatcher — detecta aba ativa e exporta o Excel correspondente
 function gerarExcel(){
-  const abas = ['dados','itens','desp','result','final','reforma','servicos','graficos'];
+  const abas = ['dados','itens','desp','result','final','fiscal','reforma','servicos','graficos'];
   const abaAtiva = abas.find(a=>{
     const el = document.getElementById('tab-'+a);
     return el && el.style.display !== 'none';
@@ -9482,9 +9470,9 @@ function gerarExcelReforma(){
   const ref  = document.getElementById('refNum')?.value||'—';
   const data = new Date().toLocaleDateString('pt-BR');
   const isM  = LC.isM;
-  const cbs_p= parseFloat(document.getElementById('ref-cbs')?.value)||9.9;
-  const ibs_p= parseFloat(document.getElementById('ref-ibs')?.value)||17.7;
-  const ipi_p= parseFloat(document.getElementById('ref-ipi')?.value)||0;
+  const cbs_p= taxaRef('cbs',9.9);
+  const ibs_p= taxaRef('ibs',17.7);
+  const ipi_p= taxaRef('ipi',0);
 
   // Recalcular totais reforma
   let tII=0,tIPI=0,tCBS=0,tAFRMM=0,tIBS=0,tDUMP=0;
@@ -9504,7 +9492,7 @@ function gerarExcelReforma(){
 
   // Aba 1: Comparativo
   const comp = [
-    ['IMPORTCALC BRASIL — SIMULAÇÃO REFORMA TRIBUTÁRIA (EC 132/2023)'],
+    ['IMPORTCALC BRASIL — 2033 · SIMULAÇÃO REFORMA TRIBUTÁRIA (EC 132/2023)'],
     ['Referência:', ref, '', 'Data:', data],
     ['CBS %:', cbs_p, 'IBS %:', ibs_p, 'IPI %:', ipi_p],
     [],
