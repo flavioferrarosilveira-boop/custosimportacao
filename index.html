@@ -7354,7 +7354,7 @@ function gerarExcelServicos(){
   aoa.push(['Fonte 2027',fonteTransicao2027]);
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols']=[{wch:38},{wch:16},{wch:16},{wch:10},{wch:12},{wch:10}];
-  XLSX.utils.book_append_sheet(wb,'Importação de Serviços',ws);
+  XLSX.utils.book_append_sheet(wb,ws,'Importação de Serviços');
   _baixarXLSX(wb,`ImportCalc_Servicos_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
 }
 
@@ -9534,7 +9534,7 @@ function gerarExcelReforma(){
 
   const ws1 = XLSX.utils.aoa_to_sheet(comp);
   ws1['!cols']=[{wch:30},{wch:20},{wch:20},{wch:18}];
-  XLSX.utils.book_append_sheet(wb,'Comparativo Reforma',ws1);
+  XLSX.utils.book_append_sheet(wb,ws1,'Comparativo Reforma');
 
   // Aba 2: Tributos por item (reforma)
   if(itens.length>0){
@@ -9547,13 +9547,13 @@ function gerarExcelReforma(){
     });
     const ws2=XLSX.utils.aoa_to_sheet(rows);
     ws2['!cols']=hdr.map((_,i)=>({wch:i<2?28:14}));
-    XLSX.utils.book_append_sheet(wb,'Tributos Reforma por Item',ws2);
+    XLSX.utils.book_append_sheet(wb,ws2,'Tributos Reforma por Item');
   }
 
   const periods=[['PROJEÇÃO POR PERÍODO (R$)'],['CBS/IBS de teste fora do custo em 2026 e jan–fev/2027'],['Período','IPI','PIS','Cofins','CBS nominal','IBS nominal','ICMS','Custo total']];
   for(const ano of anosReforma.slice(1)){const p=projecaoBens(ano);periods.push([rotuloFase(ano),p.ipi,p.pis,p.cofins,p.cbs,p.ibs,p.icms,p.total]);}
   periods.push(['Premissa',regraTransicao2027],['Fonte',fonteTransicao2027]);
-  const ws3=XLSX.utils.aoa_to_sheet(periods);ws3['!cols']=[{wch:35},...Array(7).fill({wch:18})];XLSX.utils.book_append_sheet(wb,'Projeção por período',ws3);
+  const ws3=XLSX.utils.aoa_to_sheet(periods);ws3['!cols']=[{wch:35},...Array(7).fill({wch:18})];XLSX.utils.book_append_sheet(wb,ws3,'Projeção por período');
   _baixarXLSX(wb, `ImportCalc_Reforma_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
 }
 
@@ -9613,7 +9613,7 @@ function gerarExcelPadrao(){
 
   const ws1 = XLSX.utils.aoa_to_sheet(resumo);
   ws1['!cols'] = [{wch:42},{wch:22},{wch:16},{wch:16},{wch:20}];
-  XLSX.utils.book_append_sheet(wb,'Resumo Executivo',ws1);
+  XLSX.utils.book_append_sheet(wb,ws1,'Resumo Executivo');
 
   // ── Aba 2: Itens da carga
   if(itens.length){
@@ -9635,7 +9635,7 @@ function gerarExcelPadrao(){
     });
     const ws2=XLSX.utils.aoa_to_sheet(rows);
     ws2['!cols']=hdrs.map((_,i)=>({wch:i<2?30:i<4?8:14}));
-    XLSX.utils.book_append_sheet(wb,'Itens da Carga',ws2);
+    XLSX.utils.book_append_sheet(wb,ws2,'Itens da Carga');
   }
 
   // ── Aba 3: Despesas
@@ -9649,7 +9649,7 @@ function gerarExcelPadrao(){
     dRows.push(['= Total Despesas','','','',LC.DESP,(LC.DESP/LC.LANDED)*100]);
     const ws3=XLSX.utils.aoa_to_sheet(dRows);
     ws3['!cols']=[{wch:40},{wch:8},{wch:14},{wch:12},{wch:14},{wch:14}];
-    XLSX.utils.book_append_sheet(wb,'Despesas Operacionais',ws3);
+    XLSX.utils.book_append_sheet(wb,ws3,'Despesas Operacionais');
   }
 
   _baixarXLSX(wb, `ImportCalc_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
