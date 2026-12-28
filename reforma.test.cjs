@@ -143,3 +143,33 @@ el.ano.value=jan;ui.atualizarFiscal();el.csv.onclick();
 assert.match(csvText,/PIS;21,00/);
 assert.match(csvText,/CBS;0,00/);
 console.log('Formulário fiscal e CSV OK');
+
+/* Exportações Excel: captura a memória produzida, sem gravar planilha real. */
+const planilhas={};
+const XLSX={utils:{book_new:()=>({}),aoa_to_sheet:rows=>rows,book_append_sheet:(wb,ws,nome)=>{planilhas[nome]=ws;}}};
+const servico={...s,moeda:'BRL',grossup:false,irrf_p:0,iss_p:.05,pis_p:.015,cof_p:.065,cide_p:0,iof_p:0,totalTrib:130,custoTotal:1130};
+let periodo=jan;
+const docS={getElementById:id=>({value:id==='sv-fase'?periodo:'TESTE'})};
+const calculoS=new Function('document','calcServicos','taxaRef','transicao','servicoAno',trecho('function calcServicosReforma(){','// Badge do regime')+'return calcServicosReforma')(docS,()=>servico,tax.taxaRef,tax.transicao,api.servicoAno);
+const excelS=new Function('XLSX','document','calcServicos','calcServicosReforma','rotuloFase','faseTeste','FASES_REFORMA','fonteTransicao2027','_baixarXLSX',trecho('function gerarExcelServicos(){','function renderReforma(){')+'return gerarExcelServicos')(XLSX,docS,()=>servico,calculoS,tax.rotuloFase,tax.faseTeste,tax.FASES_REFORMA,tax.fonteTransicao2027,()=>{});
+const linha=(ws,nome)=>ws.findLast(r=>r[0]===nome);
+excelS();
+let ws=planilhas['Importação de Serviços'];
+assert.deepEqual(linha(ws,'PIS'),['PIS',15,15]);
+assert.deepEqual(linha(ws,'CBS'),['CBS',0,0]);
+assert.equal(linha(ws,'CBS nominal de teste (fora do total)')[2],104);
+assert.equal(linha(ws,'= CUSTO TOTAL')[2],1130);
+periodo=mar;excelS();ws=planilhas['Importação de Serviços'];
+assert.deepEqual(linha(ws,'PIS'),['PIS',15,0]);
+assert.deepEqual(linha(ws,'CBS'),['CBS',0,104]);
+assert.equal(linha(ws,'CBS nominal de teste (fora do total)'),undefined);
+assert.equal(linha(ws,'= CUSTO TOTAL')[2],1155);
+const excelB=new Function('XLSX','document','LC','itens','taxaRef','calcImpostosReforma','projecaoBens','anosReforma','rotuloFase','regraTransicao2027','fonteTransicao2027','_baixarXLSX',trecho('function gerarExcelReforma(){','function gerarExcelPadrao(){')+'return gerarExcelReforma')(XLSX,docS,LC,[],tax.taxaRef,api.calcImpostosReforma,api.projecaoBens,tax.anosReforma,tax.rotuloFase,tax.regraTransicao2027,tax.fonteTransicao2027,()=>{});
+excelB();ws=planilhas['Projeção por período'];
+assert.equal(linha(ws,tax.rotuloFase(jan))[2],LC.PIS);
+assert.equal(linha(ws,tax.rotuloFase(jan))[7],LC.LANDED);
+assert.equal(linha(ws,tax.rotuloFase(mar))[2],0);
+assert.equal(linha(ws,tax.rotuloFase(mar))[4].toFixed(3),'117.312');
+console.log('Exportações Excel OK');
+
+assert.equal([...html.matchAll(/XLSX\.utils\.book_append_sheet\(wb,'/g)].length,0);
