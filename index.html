@@ -6564,14 +6564,15 @@ function calcularSeguroPct(){
 const anosReforma = ["atual","2026","2027-jan-fev","2027","2028","2029","2030","2031","2032","2033"];
 const fonteTransicao2027 = "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria";
 const regraTransicao2027 = "Comunicado RFB/CGIBS de 23/12/2026; decisão sujeita a referendo do STF";
+const avisoFatoGerador2027 = " Escolha o período pelo fato gerador aplicável a cada tributo, não pela data da compra ou previsão de chegada. Se os fatos geradores cruzarem a virada de março, compare os cenários e valide com Fiscal/despachante: nenhum cenário isolado apura esse caso.";
 function rotuloFase(ano){return ({atual:'2025 · Base','2027-jan-fev':'2027 · Jan–Fev (teste)',2027:'2027 · Mar–Dez'})[ano] || ano;}
 function faseTeste(ano){return ano==='2026'||ano==='2027-jan-fev';}
 function faseAntiga(ano){return ano==='atual'||faseTeste(ano);}
 const FASES_REFORMA = Object.fromEntries(anosReforma.map(ano => [ano, {
   label: rotuloFase(ano),
   desc: ano === '2026' ? 'CBS 0,9% e IBS 0,1% informativos. Total com dispensa condicionada ao cumprimento das obrigações acessórias.'
-    : ano === '2027-jan-fev' ? 'Até 28/02/2027: PIS/Cofins-Importação e IPI conforme regime anterior. CBS e IBS nominais de teste fora do total; destaque dos documentos aplicáveis não é recolhimento. '+regraTransicao2027+'.'
-    : ano === '2027' ? 'De 01/03/2027: CBS e IBS recolhíveis, PIS/Cofins extintos e IPI residual conforme exceções. CBS efetiva geral padrão 10,4%, IBS 0,1%; confirme regime e fato gerador. '+regraTransicao2027+'.'
+    : ano === '2027-jan-fev' ? 'Até 28/02/2027: PIS/Cofins-Importação e IPI conforme regime anterior. CBS e IBS nominais de teste fora do total; destaque dos documentos aplicáveis não é recolhimento. '+regraTransicao2027+'.'+avisoFatoGerador2027
+    : ano === '2027' ? 'De 01/03/2027: CBS e IBS recolhíveis, PIS/Cofins extintos e IPI residual conforme exceções. CBS efetiva geral padrão 10,4%, IBS 0,1%; confirme regime e fato gerador. '+regraTransicao2027+'.'+avisoFatoGerador2027
     : ano === 'atual' ? 'Sistema anterior à transição.'
     : 'Projeção com alíquotas configuradas. PIS e Cofins extintos. IBS de 2029 a 2032 estimado proporcionalmente à redução do ICMS e ISS.'
 }]));
