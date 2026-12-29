@@ -44,17 +44,25 @@ Usar dados anonimizados e registrar separadamente valores nominais e valores exi
 | Serviços, Jan–Fev | | | | | | |
 | Serviços, Mar–Dez | | | | | | |
 
+### Teste de fronteira — caso sintético (resultado em aberto)
+
+- Bens importados definitivamente: DI/Duimp registrada em **26/02/2027**, mercadoria liberada em **02/03/2027**. Fiscal/despachante: identificar evento e data que regem cada tributo, incidência e eventuais ajustes na declaração, valores a destacar e desembolso por evento. Não preencher o resultado legal com um dos cenários isolados.
+- Serviços: adiantamento em fevereiro, saldo e aceite em março. Fiscal: identificar datas relevantes, classificação, regime e valores por evento, inclusive retenções, destaque documental e recolhimento.
+- Registrar os valores esperados para cada tributo somente após validação. A escolha de período no simulador é uma hipótese de análise; não corresponde automaticamente à data da compra, chegada prevista ou declaração.
+
 ## 3. Homologação técnica
 
 - [x] Teste Node.js: `node reforma.test.cjs` — passou, com DOM e exportações simulados, incluindo troca Jan–Fev → Mar–Dez → Jan–Fev, valores e integridade da URL da fonte no CSV.
 - [ ] Navegador: repetir a mudança de período em cada aba; verificar rótulos, valores, gráficos e campos habilitados.
 - [ ] Exportações reais: abrir o CSV fiscal e os arquivos XLSX de bens e serviços; conferir valores e links em relação à interface.
-- [ ] Fiscal/GTR: confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
+- [ ] Fiscal/GTR: conferir os casos de fronteira acima e confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
 - [ ] Aprovação explícita de publicação. A versão principal permanece inalterada.
 
 ## 4. Referências para conferência
 
 - [Comunicado conjunto RFB/CGIBS — adiamento da reforma tributária](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria)
+- [Nota da PGFN sobre a vigência da decisão (atualizada em 28/12/2026)](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-a-imprensa/2026/dezembro/pgfn-reafirma-seguranca-juridica-e-pleno-cumprimento-da-decisao-do-stf-sobre-o-cronograma-da-reforma-tributaria-do-consumo/)
+- [LC 214/2025, art. 67 — momento de apuração em importação de bens](https://legis.senado.gov.br/norma/40180341/publicacao/40181429)
 - [Resolução do Senado Federal nº 61/2026](https://legis.senado.leg.br/norma/44612226/publicacao/44616287)
 
-Conferir eventual revisão plenária e atualizações oficiais na data da homologação. A taxa efetiva de CBS adotada é uma premissa geral editável, não uma regra universal por contribuinte ou produto.
+Segundo a PGFN, a decisão permanece eficaz enquanto o referendo está pendente. Conferir eventual revisão plenária e atualizações oficiais na data da homologação. A taxa efetiva de CBS adotada é uma premissa geral editável, não uma regra universal por contribuinte ou produto.
