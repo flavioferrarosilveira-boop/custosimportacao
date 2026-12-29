@@ -133,7 +133,7 @@ assert.match(csvText,/Período;2027 · Jan–Fev/);
 assert.match(csvText,/PIS;21,00/);
 assert.match(csvText,/CBS;0,00/);
 assert.ok(csvText.split('\r\n').includes('Fonte;'+tax.fonteTransicao2027));
-el.ano.value=mar;ui.atualizarFiscal();
+el.ano.value=mar;el.CBS.valueAsNumber=25;ui.atualizarFiscal();
 assert.equal(el.PIS.disabled,true);
 assert.equal(el.CBS.disabled,false);
 assert.equal(el.cbs2027.disabled,false);
@@ -142,6 +142,13 @@ assert.match(el.out.innerHTML,/nenhum cenário isolado apura esse caso/);
 el.csv.onclick();
 assert.match(csvText,/PIS;0,00/);
 assert.match(csvText,/CBS;117,31/);
+const csvRows=csvText.split('\r\n');
+for (const tributo of ['IPI','ICMS','PIS','Cofins','CBS','IBS']) {
+  assert.equal(csvRows.filter(r=>r.startsWith(tributo+';')).length,1);
+  assert.equal(csvRows.filter(r=>r.startsWith('Crédito de '+tributo+' (%);')).length,1);
+}
+assert.ok(csvRows.includes('Crédito de CBS (%);25'));
+assert.ok(csvRows.includes('Créditos estimados;29,33'));
 assert.ok(csvText.split('\r\n').includes('Fonte;'+tax.fonteTransicao2027));
 el.ano.value=jan;ui.atualizarFiscal();el.csv.onclick();
 assert.match(csvText,/PIS;21,00/);
