@@ -7356,7 +7356,8 @@ function gerarExcelServicos(){
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols']=[{wch:38},{wch:16},{wch:16},{wch:10},{wch:12},{wch:10}];
   XLSX.utils.book_append_sheet(wb,ws,'Importação de Serviços');
-  _baixarXLSX(wb,`ImportCalc_Servicos_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
+  const periodoArquivo=r.fase==='2027'?'2027-mar-dez':r.fase;
+  _baixarXLSX(wb,`ImportCalc_Servicos_${periodoArquivo}_${ref.replace(/[^a-zA-Z0-9\-]/g,'_')}_${data.replace(/\//g,'-')}.xlsx`);
 }
 
 function renderReforma(){
