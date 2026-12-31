@@ -50,15 +50,26 @@ Usar dados anonimizados e registrar separadamente valores nominais e valores exi
 - Serviços: adiantamento em fevereiro, saldo e aceite em março. Fiscal: identificar datas relevantes, classificação, regime e valores por evento, inclusive retenções, destaque documental e recolhimento.
 - Registrar os valores esperados para cada tributo somente após validação. A escolha de período no simulador é uma hipótese de análise; não corresponde automaticamente à data da compra, chegada prevista ou declaração.
 
+### Componentes adicionais da base de importação — caso de março (pendente)
+
+Simular mercadoria no regime comum com uma taxa de avaliação da conformidade de R$ 100,00, incidente até a liberação e já contabilizada uma única vez nas despesas. Se o Fiscal/despachante confirmar que a taxa se enquadra no Ato Conjunto RFB/CGIBS nº 19/2026, ela também integra a base do IBS/CBS. Mantendo os demais valores fixos, o efeito isolado na base é de +R$ 100,00, na CBS de +R$ 10,40 e no IBS de +R$ 0,10, às alíquotas gerais usadas no teste.
+
+A versão proposta ainda não distingue esse componente das despesas ordinárias para a base CBS/IBS. O ajuste existente é exclusivo do ICMS. Não duplicar o valor nas despesas nem usar o ajuste do ICMS para simular essa diferença. Fiscal/despachante deve confirmar a incidência, a alocação por declaração/item e o preenchimento da Duimp/DIR; não considerar todas as despesas como componentes da base. Validar a extensão necessária ao simulador antes de liberar para casos que envolvam essas taxas.
+
 ## 3. Homologação técnica
 
-- [x] Teste Node.js: `node reforma.test.cjs` — passou, com DOM e exportações simulados, incluindo troca Jan–Fev → Mar–Dez → Jan–Fev, valores e integridade da URL da fonte no CSV.
+- [x] Testes automatizados: 128 verificações da versão atual passaram em harness JavaScript com DOM e exportações simulados; uma versão anterior da suíte também passou em Node.js. Reexecutar `node reforma.test.cjs` na homologação. Inclui integridade das fontes no CSV, distinção de créditos e valores e nomes de arquivos de serviços por período.
 - [ ] Navegador: repetir a mudança de período em cada aba; verificar rótulos, valores, gráficos e campos habilitados.
 - [ ] Exportações reais: abrir o CSV fiscal e os arquivos XLSX de bens e serviços; conferir valores e links em relação à interface.
-- [ ] Fiscal/GTR: conferir os casos de fronteira acima e confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
+- [ ] Fiscal/GTR: conferir os casos de fronteira e de componentes adicionais da base acima, e confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
 - [ ] Aprovação explícita de publicação. A versão principal permanece inalterada.
 
-## 4. Referências para conferência
+## 4. Referências para conferência (atualização de 31/12/2026)
+
+- [Ato Conjunto RFB/CGIBS nº 29/2026, arts. 2–4](https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf): alíquota de referência CBS de 10,5%; na ausência de lei específica indicada no ato, redução de 0,1 ponto percentual, resultando em 10,4% na hipótese geral. IBS estadual e municipal de 0,05% cada. Regimes diferenciados e específicos exigem conferência. A definição de alíquotas não antecipa a cobrança para janeiro.
+- [Ato Conjunto RFB/CGIBS nº 28/2026](https://cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf): estende o programa de conformidade até 28/02/2027 nas condições do ato e da decisão judicial; não é dispensa geral de obrigações.
+- [Cronograma oficial dos documentos fiscais eletrônicos](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma): no cronograma atualizado, Duimp e NF-e de importação constam em 01/01/2027; algumas outras categorias constam em março. Destaque/teste, disponibilização de ambientes e recolhimento são eventos distintos.
+- [Ato Conjunto RFB/CGIBS nº 19/2026, arts. 2–3](https://cgibs.gov.br/upload/arquivos/202612/22064506-ato-conjunto-rfb-cgibs-19-18-12-dou-1.pdf): componentes adicionais da base de cálculo e tratamento documental na importação.
 
 - [Comunicado conjunto RFB/CGIBS — adiamento da reforma tributária](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria)
 - [Nota da PGFN sobre a vigência da decisão (atualizada em 28/12/2026)](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-a-imprensa/2026/dezembro/pgfn-reafirma-seguranca-juridica-e-pleno-cumprimento-da-decisao-do-stf-sobre-o-cronograma-da-reforma-tributaria-do-consumo/)
