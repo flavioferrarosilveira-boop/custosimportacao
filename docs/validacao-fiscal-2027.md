@@ -46,7 +46,7 @@ Usar dados anonimizados e registrar separadamente valores nominais e valores exi
 
 ### Teste de fronteira — caso sintético (resultado em aberto)
 
-- Bens importados definitivamente: DI/Duimp registrada em **26/02/2027**, mercadoria liberada em **02/03/2027**. Fiscal/despachante: identificar evento e data que regem cada tributo, incidência e eventuais ajustes na declaração, valores a destacar e desembolso por evento. Não preencher o resultado legal com um dos cenários isolados.
+- Bens importados definitivamente: Duimp registrada em **26/02/2027**, mercadoria liberada em **02/03/2027**. Fiscal/despachante: identificar evento e data que regem cada tributo, incidência e eventuais ajustes na declaração, valores a destacar e desembolso por evento. Não preencher o resultado legal com um dos cenários isolados.
 - Serviços: adiantamento em fevereiro, saldo e aceite em março. Fiscal: identificar datas relevantes, classificação, regime e valores por evento, inclusive retenções, destaque documental e recolhimento.
 - Registrar os valores esperados para cada tributo somente após validação. A escolha de período no simulador é uma hipótese de análise; não corresponde automaticamente à data da compra, chegada prevista ou declaração.
 
@@ -65,6 +65,8 @@ A versão proposta ainda não distingue esse componente das despesas ordinárias
 - [ ] Aprovação explícita de publicação. A versão principal permanece inalterada.
 
 ## 4. Referências para conferência (atualização de 31/12/2026)
+
+- [Notícia Siscomex Importação nº 113/2026](https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/importacao-no-2026-113): novas importações não podem ser registradas via DI ou DSI a partir de 11/12/2026; isso não exclui referências a declarações legadas.
 
 - [Ato Conjunto RFB/CGIBS nº 29/2026, arts. 2–4](https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf): alíquota de referência CBS de 10,5%; na ausência de lei específica indicada no ato, redução de 0,1 ponto percentual, resultando em 10,4% na hipótese geral. IBS estadual e municipal de 0,05% cada. Regimes diferenciados e específicos exigem conferência. A definição de alíquotas não antecipa a cobrança para janeiro.
 - [Ato Conjunto RFB/CGIBS nº 28/2026](https://cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf): estende o programa de conformidade até 28/02/2027 nas condições do ato e da decisão judicial; não é dispensa geral de obrigações.
