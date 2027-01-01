@@ -56,6 +56,18 @@ Simular mercadoria no regime comum com uma taxa de avaliação da conformidade d
 
 A versão proposta ainda não distingue esse componente das despesas ordinárias para a base CBS/IBS. O ajuste existente é exclusivo do ICMS. Não duplicar o valor nas despesas nem usar o ajuste do ICMS para simular essa diferença. Fiscal/despachante deve confirmar a incidência, a alocação por declaração/item e o preenchimento da Duimp/DIR; não considerar todas as despesas como componentes da base. Validar a extensão necessária ao simulador antes de liberar para casos que envolvam essas taxas.
 
+### Serviços: conciliação de caixa e IRRF retido — divergência reproduzida, pendente de revisão
+
+Neste teste sintético, manter os demais tributos antigos iguais a zero. A fatura é de R$ 1.000,00 brutos, com retenção de IRRF de 15% (sem gross-up). A retenção reduz o repasse ao fornecedor; não é um custo adicional à fatura bruta. A divergência já existe na versão principal e não decorre da mudança de março.
+
+| Cenário | Remessa ao fornecedor | IRRF | CBS/IBS somados ao custo | Caixa esperado | Total atual exibido |
+|---|---:|---:|---:|---:|---:|
+| Sem gross-up, regime anterior / Jan–Fev | 850,00 | 150,00 | 0,00 | 1.000,00 | 1.150,00 |
+| Sem gross-up, Mar–Dez | 850,00 | 150,00 | 105,00 | 1.105,00 | 1.255,00 |
+| Com gross-up, R$ 1.000,00 líquidos prometidos, Jan–Fev | 1.000,00 | 176,47 | 0,00 | 1.176,47 | 1.176,47 |
+
+Na segunda linha, os R$ 105,00 de CBS/IBS são mantidos fixos para isolar a soma de caixa, sem concluir sobre a base tributável. No gross-up, a conta de IRRF resulta de 1.000/0,85 − 1.000. Conferir os termos contratuais (preço bruto ou líquido), tributos, bases, retenções e seus respectivos responsáveis com Fiscal. Não usar o total da modalidade sem gross-up em orçamento real até corrigir e validar o cálculo. A revisão de implementação deve separar remessa, IRRF a pagar e caixa total na tela e no Excel, com regressão para ambos os modos e períodos; o caso com gross-up deve ser preservado.
+
 ## 3. Homologação técnica
 
 - [x] Testes automatizados: 128 verificações da versão atual passaram em harness JavaScript com DOM e exportações simulados; uma versão anterior da suíte também passou em Node.js. Reexecutar `node reforma.test.cjs` na homologação. Inclui integridade das fontes no CSV, distinção de créditos e valores e nomes de arquivos de serviços por período.
@@ -63,6 +75,7 @@ A versão proposta ainda não distingue esse componente das despesas ordinárias
 - [ ] Exportações reais: abrir o CSV fiscal e os arquivos XLSX de bens e serviços; conferir valores e links em relação à interface.
 - [ ] Fiscal/GTR: conferir os casos de fronteira e de componentes adicionais da base acima, e confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
 - [ ] Fiscal/despachante: quando houver Duimp anonimizada de Jan–Fev/2027, confrontar separadamente CBS nominal calculada na declaração, CBS/IBS efetivamente exigíveis (zero no período) e PIS/Pasep-Importação, Cofins-Importação e IPI conforme regras aplicáveis com os campos da exportação. Não interpretar CBS calculada como desembolso; verificar apresentação do IBS na declaração.
+- [ ] Serviços: resolver a divergência de soma do IRRF sem gross-up acima e validar ambos os modos na tela e no XLSX, separadamente das bases fiscais.
 - [ ] Aprovação explícita de publicação. A versão principal permanece inalterada.
 
 ## 4. Referências para conferência (atualização de 31/12/2026)
