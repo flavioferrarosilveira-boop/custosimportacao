@@ -62,9 +62,12 @@ A versão proposta ainda não distingue esse componente das despesas ordinárias
 - [ ] Navegador: repetir a mudança de período em cada aba; verificar rótulos, valores, gráficos e campos habilitados.
 - [ ] Exportações reais: abrir o CSV fiscal e os arquivos XLSX de bens e serviços; conferir valores e links em relação à interface.
 - [ ] Fiscal/GTR: conferir os casos de fronteira e de componentes adicionais da base acima, e confirmar legislação e regras de transição vigentes, incluindo exceções, antes de liberar.
+- [ ] Fiscal/despachante: quando houver Duimp anonimizada de Jan–Fev/2027, confrontar separadamente CBS nominal calculada na declaração, CBS/IBS efetivamente exigíveis (zero no período) e PIS/Pasep-Importação, Cofins-Importação e IPI conforme regras aplicáveis com os campos da exportação. Não interpretar CBS calculada como desembolso; verificar apresentação do IBS na declaração.
 - [ ] Aprovação explícita de publicação. A versão principal permanece inalterada.
 
 ## 4. Referências para conferência (atualização de 31/12/2026)
+
+- [Notícia Siscomex Importação nº 121/2026](https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/importacao-no-2026-121): declarações de importação calculam CBS às alíquotas de 2027, mas operações de janeiro e fevereiro ficam sem recolhimento de CBS/IBS. PIS/Pasep-Importação, Cofins-Importação e IPI continuam sujeitos às regras vigentes nesse intervalo.
 
 - [Notícia Siscomex Importação nº 113/2026](https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/importacao-no-2026-113): novas importações não podem ser registradas via DI ou DSI a partir de 11/12/2026; isso não exclui referências a declarações legadas.
 
