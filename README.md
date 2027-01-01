@@ -34,6 +34,21 @@ Ferramenta web de página única (HTML puro), sem instalação, sem servidor e s
 - **Fases de transição 2025 → 2033** com cálculo proporcional
 - Gráficos comparativos Atual × Reforma e por fase
 
+
+### Períodos de 2027 — revisão de 28/12/2026
+A decisão homologada no STF, com eficácia imediata e sujeita a referendo do Plenário, adiou o recolhimento de CBS, das novas alíquotas de IBS e do IS para 01/03/2027.
+
+| Período | Tratamento simulado (regime geral) |
+|---|---|
+| 01/01–28/02/2027 | PIS/Cofins-Importação e IPI segundo o regime anterior; CBS/IBS nominais de teste separados do desembolso; IS não recolhido. |
+| 01/03–31/12/2027 | CBS e IBS recolhíveis; CBS efetiva geral padrão de 10,4% (referência de 10,5% menos 0,1 p.p.), ajustável, e IBS de 0,1%; IPI residual parametrizado e IS quando aplicável. |
+
+O período pode ser selecionado nas abas Simulação fiscal, Reforma Tributária e Serviços. A memória CSV distingue tributos recolhíveis dos valores de teste; o Excel da Reforma inclui projeção por período, mantendo o comparativo detalhado de 2033. Os demais anos permanecem projeções com parâmetros configuráveis. A simulação não determina obrigações de uma declaração real: o cronograma dos documentos fiscais não é o cronograma do recolhimento. Verifique fato gerador, NCM, regime, bases, reduções e exceções com a equipe fiscal e o despachante.
+
+Fontes: [Comunicado conjunto RFB/CGIBS de 23/12/2026](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria) · [Resolução do Senado nº 61/2026](https://legis.senado.leg.br/norma/44612226/publicacao/44616287).
+
+Testes de regressão: `node reforma.test.cjs` (cálculos, formulário fiscal em DOM simulado e memória CSV/Excel simulada; não substitui teste em navegador real nem validação tributária).
+
 ### Geral
 - **Exportação PDF e Excel** (bens, reforma e serviços)
 - **Painel BI** com 8 gráficos (Chart.js)
